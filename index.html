@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NYC &amp; Times Square Events, Pop-Ups, Concerts &amp; Broadway — December 2026</title>
+  <title>NYC, Times Square, Arenas &amp; American Dream — Dec 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -63,6 +63,7 @@
     .dot-popup { background-color: var(--chart-4); }
     .dot-concert { background-color: var(--chart-5); }
     .dot-broadway { background-color: var(--chart-6); }
+    .dot-sports { background-color: var(--primary); }
     .badge-art {
       border-left: 3px solid var(--chart-1);
       background-color: color-mix(in srgb, var(--chart-1) 14%, transparent);
@@ -87,6 +88,15 @@
       border-left: 3px solid var(--chart-6);
       background-color: color-mix(in srgb, var(--chart-6) 14%, transparent);
     }
+    .badge-sports {
+      border-left: 3px solid var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+    }
+    .dot-museum { background-color: var(--accent); }
+    .badge-museum {
+      border-left: 3px solid var(--accent);
+      background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -97,14 +107,14 @@
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
           <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
-            NYC &amp; Times Square Events, Pop-Ups &amp; Shows
+            NYC, Times Square &amp; Major Arenas Calendar
           </h1>
           <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
             December 2026
           </span>
         </div>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
-          Free NYC pop-ups, holiday markets, solstice &amp; NYE events, public art, concerts, and free &amp; paid Broadway shows.
+          Free NYC pop-ups, markets, museums &amp; exhibitions, Radio City Music Hall, Empire State Building &amp; Edge, Broadway, American Dream, plus MSG, Barclays, MetLife &amp; Prudential Center.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -149,6 +159,14 @@
           <span class="w-2 h-2 rounded-full dot-broadway inline-block"></span>
           Broadway
         </button>
+        <button data-cat="sports" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-sports inline-block"></span>
+          Sports &amp; Arenas
+        </button>
+        <button data-cat="museum" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-museum inline-block"></span>
+          Museums &amp; Exhibits
+        </button>
         <button data-cat="nye" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full dot-nye inline-block"></span>
           NYE Prep &amp; Drop
@@ -158,9 +176,10 @@
       <!-- Toggles + Area + Today Jump -->
       <div class="flex flex-wrap items-center justify-between md:justify-end gap-2.5 text-xs">
         <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--content)] p-0.5" role="group" aria-label="Filter by area">
-          <button data-area="all" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">All NYC</button>
-          <button data-area="tsq" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">Times Square</button>
-          <button data-area="nyc" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">Beyond TSQ</button>
+          <button data-area="all" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">All</button>
+          <button data-area="tsq" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">Times Sq</button>
+          <button data-area="nyc" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">NYC</button>
+          <button data-area="arena" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">Arenas &amp; Dream</button>
         </div>
         <label class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] cursor-pointer select-none">
           <input id="toggleFreeOnly" type="checkbox" class="accent-[var(--primary)] w-3.5 h-3.5 cursor-pointer" />
@@ -171,7 +190,7 @@
           <span>Show daily recurring</span>
         </label>
         <button id="btnToday" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
-          Jump to Today
+          Jump to Dec 22 (Today)
         </button>
       </div>
     </section>
@@ -188,6 +207,8 @@
             <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-popup"></span>Pop-Up</span>
             <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-concert"></span>Concerts</span>
             <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-broadway"></span>Broadway</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-sports"></span>Sports</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-museum"></span>Museums</span>
             <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-nye"></span>NYE</span>
           </div>
         </div>
@@ -242,7 +263,7 @@
 
     <!-- Footer Notes -->
     <footer class="text-xs text-[var(--muted-foreground)] px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <span>Public plaza events, pop-ups &amp; featured free Broadway series are labeled Free; Broadway theatre productions and venue concerts require tickets (check TKTS Duffy Square for same-day Broadway discounts).</span>
+      <span>Public plaza events, pop-ups &amp; featured free Broadway/solstice/Holiday Square series are labeled Free; Broadway productions, arena sports, ticketed attractions, and venue concerts at MSG, Barclays Center, MetLife Stadium, Prudential Center, American Dream, Palladium, Sony Hall &amp; The Town Hall require tickets.</span>
       <a href="https://www.timessquarenyc.org/events" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline shrink-0">
         Official Times Square Events &rarr;
       </a>
@@ -250,17 +271,9 @@
   </div>
 
   <script>
-    const _now = new Date();
-    const TODAY_DAY = (_now.getFullYear() === 2026 && _now.getMonth() === 11) ? _now.getDate() : 22;
+    const TODAY_DAY = 22; // Dec 22, 2026
     const YEAR = 2026;
     const MONTH = 11; // 0-indexed: 11 = December
-
-    function sortFreeFirst(a, b) {
-      const aPaid = a.isFree === false ? 1 : 0;
-      const bPaid = b.isFree === false ? 1 : 0;
-      if (aPaid !== bPaid) return aPaid - bPaid;
-      return Number(a.recurring) - Number(b.recurring);
-    }
 
     const EVENTS = [
       {
@@ -991,6 +1004,7 @@
         title: 'Rockefeller Center Christmas Tree & Fifth Ave Holiday Windows',
         category: 'art',
         area: 'nyc',
+        venueTag: 'Rockefeller Ctr',
         isFree: true,
         recurring: true,
         days: Array.from({ length: 31 }, (_, i) => i + 1),
@@ -998,7 +1012,7 @@
         time: 'Tree lit 5:00 AM – 1:00 AM (24 hrs Dec 25; 5 AM – 9 PM Dec 31)',
         startHour: 17, startMin: 0, endHour: 23, endMin: 0,
         location: 'Rockefeller Plaza & Fifth Ave (49th–59th Sts)',
-        description: 'Free self-guided viewing of the Rockefeller Center Tree, animated Fifth Avenue store windows (Saks, Bergdorf Goodman, Cartier), plus Hudson Yards & Brookfield Place lights.',
+        description: 'Free self-guided viewing of the 76-foot Norway spruce (50,000+ multicolored LED lights & 900-lb Swarovski star), animated Fifth Avenue store windows (Saks, Bergdorf Goodman, Cartier), plus Hudson Yards & Brookfield Place lights.',
         url: 'https://www.rockefellercenter.com'
       },
       {
@@ -1140,6 +1154,1481 @@
         url: 'https://www.nyrr.org'
       },
       {
+        id: 'pru-setonhall-ksu',
+        title: "Seton Hall Men's Basketball vs. Kansas State",
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [4],
+        dateLabel: 'Fri, Dec 4, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 30,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'Seton Hall Pirates men’s college basketball home game at Prudential Center.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'metlife-giants-49ers',
+        title: 'NY Giants vs. San Francisco 49ers (NFL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MetLife',
+        isFree: false,
+        recurring: false,
+        days: [6],
+        dateLabel: 'Sun, Dec 6, 2026',
+        time: '1:00 PM ET',
+        startHour: 13, startMin: 0, endHour: 16, endMin: 30,
+        location: 'MetLife Stadium (East Rutherford, NJ)',
+        description: 'New York Giants NFL home matchup against the San Francisco 49ers.',
+        url: 'https://www.metlifestadium.com'
+      },
+      {
+        id: 'pru-sirens-dec6',
+        title: 'PWHL: New York Sirens Home Game',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [6],
+        dateLabel: 'Sun, Dec 6, 2026',
+        time: 'Check prucenter.com for puck drop',
+        startHour: 14, startMin: 0, endHour: 17, endMin: 0,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'New York Sirens professional women’s hockey home game at Prudential Center.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'pru-setonhall-njit',
+        title: "Seton Hall Men's Basketball vs. NJIT",
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [7],
+        dateLabel: 'Mon, Dec 7, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 30,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'In-state college basketball matchup at Prudential Center.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'pru-hockey-knight',
+        title: 'Hockey Knight in Jersey: Penn State vs. Army (NCAA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [10],
+        dateLabel: 'Thu, Dec 10, 2026',
+        time: 'Evening puck drop',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 30,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'NCAA men’s college hockey neutral-site showcase featuring Penn State vs. Army.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'msg-jingle-ball',
+        title: "Z100's Jingle Ball 2026 (MSG)",
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [11],
+        dateLabel: 'Fri, Dec 11, 2026',
+        time: 'Evening show',
+        startHour: 19, startMin: 0, endHour: 23, endMin: 0,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'Annual holiday pop concert featuring Charlie Puth, Hilary Duff, Teddy Swims, Alex Warren, Sombr, and TOMORROW X TOGETHER (TXT) & Yeonjun.',
+        url: 'https://www.msg.com'
+      },
+      {
+        id: 'pru-dalvin',
+        title: 'Dalvin La Melodia / Amor En Vivo (Prudential Center)',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [11],
+        dateLabel: 'Fri, Dec 11, 2026',
+        time: '8:00 PM',
+        startHour: 20, startMin: 0, endHour: 23, endMin: 0,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'Live Latin concert presented by Amor 93.1 & La Música.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'metlife-army-navy',
+        title: '127th Army-Navy Game (Navy vs. Army)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MetLife',
+        isFree: false,
+        recurring: false,
+        days: [12],
+        dateLabel: 'Sat, Dec 12, 2026',
+        time: '3:00 PM ET',
+        startHour: 15, startMin: 0, endHour: 19, endMin: 0,
+        location: 'MetLife Stadium (East Rutherford, NJ)',
+        description: 'Annual college football rivalry showdown between the Navy Midshipmen and Army Black Knights.',
+        url: 'https://www.metlifestadium.com'
+      },
+      {
+        id: 'pru-megabash',
+        title: 'MegaBash 2026 by Alex Sensation',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [12],
+        dateLabel: 'Sat, Dec 12, 2026',
+        time: '8:00 PM',
+        startHour: 20, startMin: 0, endHour: 23, endMin: 30,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'Mega-concert lineup featuring Kapo, Dei V, Zion, De La Ghetto, and more.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'metlife-jets-broncos',
+        title: 'NY Jets vs. Denver Broncos (NFL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MetLife',
+        isFree: false,
+        recurring: false,
+        days: [13],
+        dateLabel: 'Sun, Dec 13, 2026',
+        time: '1:00 PM ET',
+        startHour: 13, startMin: 0, endHour: 16, endMin: 30,
+        location: 'MetLife Stadium (East Rutherford, NJ)',
+        description: 'New York Jets NFL home game against the Denver Broncos.',
+        url: 'https://www.metlifestadium.com'
+      },
+      {
+        id: 'pru-devils-rangers',
+        title: 'NJ Devils vs. NY Rangers (NHL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [15],
+        dateLabel: 'Tue, Dec 15, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'Hudson River Rivalry NHL matchup between the New Jersey Devils and New York Rangers.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'msg-bocelli',
+        title: 'Andrea Bocelli — Romanza 30th Anniversary World Tour',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [16],
+        dateLabel: 'Wed, Dec 16, 2026',
+        time: 'Evening concert',
+        startHour: 20, startMin: 0, endHour: 22, endMin: 30,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'Legendary tenor Andrea Bocelli returns to The Garden for his Romanza 30th Anniversary Tour.',
+        url: 'https://www.msg.com'
+      },
+      {
+        id: 'pru-devils-leafs',
+        title: 'NJ Devils vs. Toronto Maple Leafs (NHL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [17],
+        dateLabel: 'Thu, Dec 17, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'New Jersey Devils NHL home game vs. the Toronto Maple Leafs.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'pru-devils-bruins-19',
+        title: 'NJ Devils vs. Boston Bruins (NHL Matinee)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [19],
+        dateLabel: 'Sat, Dec 19, 2026',
+        time: '12:00 PM',
+        startHour: 12, startMin: 0, endHour: 15, endMin: 0,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'Saturday afternoon NHL matinee at Prudential Center.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'pru-sirens-dec19',
+        title: 'PWHL: New York Sirens Home Game',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [19],
+        dateLabel: 'Sat, Dec 19, 2026',
+        time: 'Check prucenter.com for puck drop',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 30,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'New York Sirens PWHL women’s hockey home game at Prudential Center.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'metlife-giants-browns',
+        title: 'NY Giants vs. Cleveland Browns (NFL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MetLife',
+        isFree: false,
+        recurring: false,
+        days: [20],
+        dateLabel: 'Sun, Dec 20, 2026',
+        time: '1:00 PM ET',
+        startHour: 13, startMin: 0, endHour: 16, endMin: 30,
+        location: 'MetLife Stadium (East Rutherford, NJ)',
+        description: 'New York Giants NFL home game against the Cleveland Browns.',
+        url: 'https://www.metlifestadium.com'
+      },
+      {
+        id: 'pru-devils-preds',
+        title: 'NJ Devils vs. Nashville Predators (NHL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [20],
+        dateLabel: 'Sun, Dec 20, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'New Jersey Devils NHL home game vs. the Nashville Predators.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'msg-duke-txtech',
+        title: 'Prime College Hoops Showcase: Duke vs. Texas Tech',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [21],
+        dateLabel: 'Mon, Dec 21, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 30,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'Marquee non-conference men’s college basketball showcase at Madison Square Garden.',
+        url: 'https://www.msg.com'
+      },
+      {
+        id: 'pru-jonas-brothers',
+        title: 'Jonas Brothers — Burning Up Tour All Over Again',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [21, 22],
+        dateLabel: 'Mon, Dec 21 & Tue, Dec 22, 2026',
+        time: '7:30 PM',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 30,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'Two hometown-area nights of the Jonas Brothers’ Burning Up Tour All Over Again in Newark.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'msg-rangers-devils',
+        title: 'NY Rangers vs. NJ Devils (NHL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [22],
+        dateLabel: 'Tue, Dec 22, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'Hudson River Rivalry rematch at Madison Square Garden.',
+        url: 'https://www.msg.com'
+      },
+      {
+        id: 'msg-knicks-jazz',
+        title: 'NY Knicks vs. Utah Jazz (NBA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [23],
+        dateLabel: 'Wed, Dec 23, 2026',
+        time: '7:30 PM',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'New York Knicks NBA home game against the Utah Jazz.',
+        url: 'https://www.msg.com'
+      },
+      {
+        id: 'pru-setonhall-stjohns',
+        title: "Seton Hall Men's Basketball vs. St. John's (BIG EAST Opener)",
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [23],
+        dateLabel: 'Wed, Dec 23, 2026',
+        time: 'Time TBA (check prucenter.com)',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 30,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'BIG EAST men’s college basketball home opener between regional rivals Seton Hall and St. John’s.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'msg-knicks-spurs-xmas',
+        title: 'Christmas Day NBA: NY Knicks vs. San Antonio Spurs',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [25],
+        dateLabel: 'Fri, Dec 25, 2026 (Christmas Day)',
+        time: '12:00 PM',
+        startHour: 12, startMin: 0, endHour: 14, endMin: 30,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'Annual NBA Christmas Day showcase tipping off at noon at Madison Square Garden.',
+        url: 'https://www.msg.com'
+      },
+      {
+        id: 'msg-wwe-holiday',
+        title: 'WWE Holiday Live Tour (MSG)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [26],
+        dateLabel: 'Sat, Dec 26, 2026',
+        time: '7:30 PM',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 30,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'WWE’s annual post-Christmas live wrestling tour stop at Madison Square Garden.',
+        url: 'https://www.msg.com'
+      },
+      {
+        id: 'pru-tso',
+        title: 'Trans-Siberian Orchestra — "The Ghosts of Christmas Eve"',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [26],
+        dateLabel: 'Sat, Dec 26, 2026',
+        time: '3:00 PM & 7:30 PM',
+        startHour: 15, startMin: 0, endHour: 22, endMin: 30,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: '30th Anniversary Tour featuring two festive rock-orchestra arena shows.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'metlife-jets-patriots',
+        title: 'NY Jets vs. New England Patriots (NFL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MetLife',
+        isFree: false,
+        recurring: false,
+        days: [27],
+        dateLabel: 'Sun, Dec 27, 2026',
+        time: '1:00 PM ET',
+        startHour: 13, startMin: 0, endHour: 16, endMin: 30,
+        location: 'MetLife Stadium (East Rutherford, NJ)',
+        description: 'AFC East NFL rivalry game at MetLife Stadium.',
+        url: 'https://www.metlifestadium.com'
+      },
+      {
+        id: 'msg-knicks-nets',
+        title: 'NY Knicks vs. Brooklyn Nets (NBA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [27],
+        dateLabel: 'Sun, Dec 27, 2026',
+        time: '6:00 PM',
+        startHour: 18, startMin: 0, endHour: 20, endMin: 30,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'Crosstown NBA matchup between the Knicks and Nets at Madison Square Garden.',
+        url: 'https://www.msg.com'
+      },
+      {
+        id: 'pru-devils-bruins-27',
+        title: 'NJ Devils vs. Boston Bruins (NHL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Prudential Ctr',
+        isFree: false,
+        recurring: false,
+        days: [27],
+        dateLabel: 'Sun, Dec 27, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Prudential Center (25 Lafayette St, Newark, NJ)',
+        description: 'New Jersey Devils Sunday night NHL home game vs. the Boston Bruins.',
+        url: 'https://www.prucenter.com'
+      },
+      {
+        id: 'msg-rangers-redwings',
+        title: 'NY Rangers vs. Detroit Red Wings (NHL)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [29],
+        dateLabel: 'Tue, Dec 29, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'Original Six NHL matchup at Madison Square Garden.',
+        url: 'https://www.msg.com'
+      },
+      {
+        id: 'msg-phish-dec30',
+        title: 'Phish — "100 Shows at The Garden"',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [30],
+        dateLabel: 'Wed, Dec 30, 2026',
+        time: '7:30 PM',
+        startHour: 19, startMin: 30, endHour: 23, endMin: 30,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'Phish’s milestone year-end run at Madison Square Garden.',
+        url: 'https://phish.com'
+      },
+      {
+        id: 'msg-phish-nye',
+        title: "Phish — New Year's Eve Run (MSG)",
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'MSG',
+        isFree: false,
+        recurring: false,
+        days: [31],
+        dateLabel: 'Thu, Dec 31, 2026',
+        time: '7:30 PM',
+        startHour: 19, startMin: 30, endHour: 24, endMin: 30,
+        location: 'Madison Square Garden (4 Pennsylvania Plaza)',
+        description: 'Annual Phish New Year’s Eve concert celebration ringing in 2027 at The Garden.',
+        url: 'https://phish.com'
+      },
+      {
+        id: 'barclays-brent-faiyaz',
+        title: 'Brent Faiyaz — "I Spent The Night With Brent Faiyaz"',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [3],
+        dateLabel: 'Thu, Dec 3, 2026',
+        time: 'Evening concert',
+        startHour: 20, startMin: 0, endHour: 23, endMin: 0,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'R&B artist Brent Faiyaz live in concert at Barclays Center.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-nets-celtics',
+        title: 'Brooklyn Nets vs. Boston Celtics (NBA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [13],
+        dateLabel: 'Sun, Dec 13, 2026',
+        time: '3:00 PM',
+        startHour: 15, startMin: 0, endHour: 17, endMin: 30,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Brooklyn Nets afternoon NBA home game against the Boston Celtics.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-nets-mavs',
+        title: 'Brooklyn Nets vs. Dallas Mavericks (NBA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [16],
+        dateLabel: 'Wed, Dec 16, 2026',
+        time: '7:30 PM',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Brooklyn Nets NBA home game against the Dallas Mavericks.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-fugees',
+        title: "Ms. Lauryn Hill & Wyclef Jean — 30 Years of Fugees' The Score",
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [17],
+        dateLabel: 'Thu, Dec 17, 2026',
+        time: 'Evening concert',
+        startHour: 20, startMin: 0, endHour: 23, endMin: 0,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: '30th anniversary celebration of The Score featuring Ms. Lauryn Hill and Wyclef Jean in Brooklyn.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-nets-magic',
+        title: 'Brooklyn Nets vs. Orlando Magic (NBA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [18],
+        dateLabel: 'Fri, Dec 18, 2026',
+        time: '7:30 PM',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Brooklyn Nets NBA home game against the Orlando Magic.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-joe-dwet-file',
+        title: 'Joé Dwet Filé (Barclays Center)',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [19],
+        dateLabel: 'Sat, Dec 19, 2026',
+        time: 'Evening concert',
+        startHour: 20, startMin: 0, endHour: 23, endMin: 0,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Live concert performance by Joé Dwet Filé at Barclays Center.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-nets-wizards',
+        title: 'Brooklyn Nets vs. Washington Wizards (NBA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [20],
+        dateLabel: 'Sun, Dec 20, 2026',
+        time: '3:00 PM',
+        startHour: 15, startMin: 0, endHour: 17, endMin: 30,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Brooklyn Nets Sunday afternoon NBA home game against the Washington Wizards.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-nets-blazers',
+        title: 'Brooklyn Nets vs. Portland Trail Blazers (NBA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [21],
+        dateLabel: 'Mon, Dec 21, 2026',
+        time: '7:30 PM',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Brooklyn Nets NBA home game against the Portland Trail Blazers.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-nets-spurs',
+        title: 'Brooklyn Nets vs. San Antonio Spurs (NBA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [23],
+        dateLabel: 'Wed, Dec 23, 2026',
+        time: '7:30 PM',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Brooklyn Nets NBA home game against the San Antonio Spurs.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-nets-pelicans',
+        title: 'Brooklyn Nets vs. New Orleans Pelicans (NBA)',
+        category: 'sports',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [26],
+        dateLabel: 'Sat, Dec 26, 2026',
+        time: '6:00 PM',
+        startHour: 18, startMin: 0, endHour: 20, endMin: 30,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Brooklyn Nets Saturday evening NBA home game against the New Orleans Pelicans.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-popcaan',
+        title: 'Reggae Fest Presents Popcaan (No Borders)',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [27, 28],
+        dateLabel: 'Sun, Dec 27 – Mon, Dec 28, 2026',
+        time: 'Evening shows',
+        startHour: 20, startMin: 0, endHour: 23, endMin: 0,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Two nights of Reggae Fest presenting Popcaan live at Barclays Center.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'barclays-hot97',
+        title: 'Hot 97 Winter Fest (ft. Mary J. Blige & French Montana)',
+        category: 'concert',
+        area: 'arena',
+        venueTag: 'Barclays Ctr',
+        isFree: false,
+        recurring: false,
+        days: [30],
+        dateLabel: 'Wed, Dec 30, 2026',
+        time: 'Evening concert',
+        startHour: 19, startMin: 30, endHour: 23, endMin: 0,
+        location: 'Barclays Center (620 Atlantic Ave, Brooklyn, NY)',
+        description: 'Hot 97 Winter Fest concert at Barclays Center featuring Mary J. Blige, French Montana, and more.',
+        url: 'https://www.barclayscenter.com'
+      },
+      {
+        id: 'ad-santa-dreamland',
+        title: 'Holiday Dreamland & Photos with Santa (American Dream)',
+        category: 'popup',
+        area: 'arena',
+        venueTag: 'American Dream',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 24 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 24, 2026 (Daily)',
+        time: 'Mall hours (photo reservations required)',
+        startHour: 11, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Holiday Dreamland, American Dream (1 American Dream Way, East Rutherford, NJ)',
+        description: 'Holiday installation and Santa photo experience through Dec 24, including Santa Paws pet photo nights (mall entry & viewing free; photo packages ticketed).',
+        url: 'https://www.americandream.com'
+      },
+      {
+        id: 'ad-nick-halls',
+        title: 'Nick the Halls at Nickelodeon Universe (American Dream)',
+        category: 'interactive',
+        area: 'arena',
+        venueTag: 'American Dream',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 26 }, (_, i) => i + 6),
+        dateLabel: 'Dec 6 – Dec 31, 2026 (Through Jan 3, 2027)',
+        time: 'Park hours (Dec 25 open 12:00 PM – 5:00 PM)',
+        startHour: 11, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Nickelodeon Universe, American Dream (East Rutherford, NJ)',
+        description: 'Festive character meet-and-greets, Elf Workshop, letters to Santa, holiday parades, and snow-flurry dance parties inside Nickelodeon Universe (theme park admission required).',
+        url: 'https://www.americandream.com'
+      },
+      {
+        id: 'ad-holiday-square',
+        title: 'Holiday Square Performances & Game Day at the Dream',
+        category: 'interactive',
+        area: 'arena',
+        venueTag: 'American Dream',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 26 }, (_, i) => i + 6),
+        dateLabel: 'Dec 6 – Dec 31, 2026 (Through Jan 2, 2027)',
+        time: 'Daily mall & MetLife game-day hours',
+        startHour: 12, startMin: 0, endHour: 19, endMin: 0,
+        location: 'Holiday Square, American Dream (East Rutherford, NJ)',
+        description: 'Free public holiday performances from local choirs and dance teams at Holiday Square, plus Game Day at the Dream activations alongside MetLife Stadium football games.',
+        url: 'https://www.americandream.com'
+      },
+      {
+        id: 'ad-nerdy-market',
+        title: 'Nerdy Holiday Market (American Dream Event Center)',
+        category: 'interactive',
+        area: 'arena',
+        venueTag: 'American Dream',
+        isFree: true,
+        recurring: false,
+        days: [19],
+        dateLabel: 'Sat, Dec 19, 2026',
+        time: '10:00 AM – 6:00 PM',
+        startHour: 10, startMin: 0, endHour: 18, endMin: 0,
+        location: 'Event Center, American Dream (East Rutherford, NJ)',
+        description: 'Pop-culture & fandom holiday market featuring independent vendors, art, and collectibles.',
+        url: 'https://www.americandream.com'
+      },
+      {
+        id: 'ad-sound-of-music',
+        title: "The Sound of Music Sing-A-Long (Dream Live)",
+        category: 'broadway',
+        area: 'arena',
+        venueTag: 'American Dream',
+        isFree: false,
+        recurring: false,
+        days: [21, 22],
+        dateLabel: 'Mon, Dec 21 & Tue, Dec 22, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 30,
+        location: 'Dream Live Performing Arts Center, American Dream (East Rutherford, NJ)',
+        description: 'Rodgers & Hammerstein’s The Sound of Music Sing-A-Long theatrical presentation at Dream Live.',
+        url: 'https://www.americandream.com'
+      },
+      {
+        id: 'ad-elf-shelf',
+        title: 'Elf Shelf: Holiday Spectacular (Dream Live)',
+        category: 'broadway',
+        area: 'arena',
+        venueTag: 'American Dream',
+        isFree: false,
+        recurring: false,
+        days: [23],
+        dateLabel: 'Wed, Dec 23, 2026',
+        time: '2:00 PM & 6:00 PM',
+        startHour: 14, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Dream Live Performing Arts Center, American Dream (East Rutherford, NJ)',
+        description: 'Family holiday musical and theatrical stage spectacular with afternoon and evening performances.',
+        url: 'https://www.americandream.com'
+      },
+      {
+        id: 'ad-xmas-day-open',
+        title: 'Christmas Day Open Attractions (American Dream)',
+        category: 'interactive',
+        area: 'arena',
+        venueTag: 'American Dream',
+        isFree: false,
+        recurring: false,
+        days: [25],
+        dateLabel: 'Fri, Dec 25, 2026 (Christmas Day)',
+        time: '12:00 PM – 5:00 PM',
+        startHour: 12, startMin: 0, endHour: 17, endMin: 0,
+        location: 'American Dream (1 American Dream Way, East Rutherford, NJ)',
+        description: 'Major attractions—including Nickelodeon Universe, DreamWorks Water Park, and The Rink—are open on Christmas Day (attraction tickets required; mall walk-through free).',
+        url: 'https://www.americandream.com'
+      },
+      {
+        id: 'ad-noon-years-eve',
+        title: "Noon Year's Eve at Nickelodeon Universe",
+        category: 'nye',
+        area: 'arena',
+        venueTag: 'American Dream',
+        isFree: false,
+        recurring: false,
+        days: [31],
+        dateLabel: 'Thu, Dec 31, 2026',
+        time: '11:00 AM (Countdown to Noon)',
+        startHour: 11, startMin: 0, endHour: 12, endMin: 30,
+        location: 'Nickelodeon Universe, American Dream (East Rutherford, NJ)',
+        description: 'Kid- and family-friendly daytime New Year’s Eve countdown to noon inside Nickelodeon Universe.',
+        url: 'https://www.americandream.com'
+      },
+      {
+        id: 'ad-dream360-nye',
+        title: 'NYE 2027 at Dream360° ("The Last Perreo of the Year")',
+        category: 'nye',
+        area: 'arena',
+        venueTag: 'American Dream',
+        isFree: false,
+        recurring: false,
+        days: [31],
+        dateLabel: 'Thu, Dec 31, 2026 – Jan 1, 2027',
+        time: '9:00 PM – 3:00 AM (21+)',
+        startHour: 21, startMin: 0, endHour: 24, endMin: 59,
+        location: 'Dream360° Level 3 Court A, American Dream (East Rutherford, NJ)',
+        description: '21+ New Year’s Eve nightlife celebration featuring top-shelf open bar (9–10:30 PM), passed hors d’oeuvres, DJs, and a midnight champagne toast.',
+        url: 'https://dream360nj.com'
+      },
+      {
+        id: 'esb-eataly-popup',
+        title: 'Eataly Hot Chocolate Pop-Up (Empire State Building 86th Fl)',
+        category: 'popup',
+        area: 'nyc',
+        venueTag: 'Empire State Bldg',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Daily)',
+        time: 'Observation Deck hours',
+        startHour: 10, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Empire State Building, 86th Fl Observatory (20 W 34th St)',
+        description: 'Seasonal Eataly culinary pop-up on the 86th Floor serving specialty hot chocolates (pistachio, gianduja, caramel & signature ESB hot chocolate with espresso). Observation deck ticket required.',
+        url: 'https://www.esbnyc.com'
+      },
+      {
+        id: 'esb-lobby-lights',
+        title: 'Empire State Building Holiday Lobby & Tower Light Shows',
+        category: 'art',
+        area: 'nyc',
+        venueTag: 'Empire State Bldg',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Daily & Nightly)',
+        time: 'Lobby open daily; Tower lights dusk – 2:00 AM',
+        startHour: 17, startMin: 0, endHour: 23, endMin: 59,
+        location: 'Empire State Building Fifth Ave Lobby & Skyline (350 Fifth Ave)',
+        description: 'Free to view the Fifth Avenue Art Deco lobby holiday trees, wreaths, and nightly dynamic holiday tower light sequences across the NYC skyline.',
+        url: 'https://www.esbnyc.com'
+      },
+      {
+        id: 'esb-santa-80th',
+        title: 'Santa Claus Visits (Empire State Building 80th Fl)',
+        category: 'popup',
+        area: 'nyc',
+        venueTag: 'Empire State Bldg',
+        isFree: false,
+        recurring: false,
+        days: [18, 19, 20],
+        dateLabel: 'Select dates through Dec 20, 2026',
+        time: 'Select daytime hours',
+        startHour: 11, startMin: 0, endHour: 16, endMin: 0,
+        location: 'Empire State Building, 80th Fl (20 W 34th St)',
+        description: 'Holiday meet-and-greets with Santa Claus on the 80th Floor (included with Observatory admission).',
+        url: 'https://www.esbnyc.com'
+      },
+      {
+        id: 'esb-movie-nights',
+        title: 'ESB Holiday Movie Nights ("Elf" & "Home Alone 2")',
+        category: 'interactive',
+        area: 'nyc',
+        venueTag: 'Empire State Bldg',
+        isFree: false,
+        recurring: false,
+        days: [11, 12, 18, 19],
+        dateLabel: 'Select nights Dec 11 – Dec 19, 2026',
+        time: 'Evening screenings',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 30,
+        location: 'Empire State Building, 80th Fl (20 W 34th St)',
+        description: 'Ticketed holiday movie screenings of Home Alone 2: Lost in New York and Elf inside the Empire State Building.',
+        url: 'https://www.esbnyc.com'
+      },
+      {
+        id: 'esb-nye-party',
+        title: "New Year's Eve Party on the 86th Floor (Empire State Building)",
+        category: 'nye',
+        area: 'nyc',
+        venueTag: 'Empire State Bldg',
+        isFree: false,
+        recurring: false,
+        days: [31],
+        dateLabel: 'Thu, Dec 31, 2026 – Jan 1, 2027',
+        time: '10:00 PM – 1:00 AM',
+        startHour: 22, startMin: 0, endHour: 25, endMin: 0,
+        location: 'Empire State Building, 86th Fl Observation Deck (20 W 34th St)',
+        description: 'Ticketed New Year’s Eve celebration on the open-air 86th Floor Observation Deck.',
+        url: 'https://www.esbnyc.com'
+      },
+      {
+        id: 'edge-pinkmas',
+        title: 'Pinkmas at Edge (Museum of Ice Cream Sky Pop-Up)',
+        category: 'popup',
+        area: 'nyc',
+        venueTag: 'Edge NYC',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Through Jan 5, 2027)',
+        time: 'Edge hours (7:00 AM – midnight; Dec 31 closes 6:00 PM)',
+        startHour: 10, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Edge at Hudson Yards (30 Hudson Yards, Level 100)',
+        description: 'Museum of Ice Cream brings its Pinkmas winter wonderland pop-up 1,100 feet in the air at Edge (Edge admission ticket required).',
+        url: 'https://www.edgenyc.com'
+      },
+      {
+        id: 'edge-light-show',
+        title: 'Edge Holiday Light & Music Show + Kaleidoscope Display',
+        category: 'art',
+        area: 'nyc',
+        venueTag: 'Edge NYC',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Nov 16 – Dec 31, 2026 (Every 30 min)',
+        time: 'Every 30 minutes during Edge hours',
+        startHour: 10, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Edge at Hudson Yards (30 Hudson Yards, Level 100)',
+        description: 'Synchronized 4-minute holiday light, color & music show inside Reflections & Infinite City alongside the shimmering Kaleidoscope display (included with Edge admission).',
+        url: 'https://www.edgenyc.com'
+      },
+      {
+        id: 'edge-juilliard',
+        title: 'Live Juilliard Student Holiday Performances at Edge',
+        category: 'concert',
+        area: 'nyc',
+        venueTag: 'Edge NYC',
+        isFree: false,
+        recurring: false,
+        days: [4, 5, 6, 11, 12, 13, 18, 19, 20],
+        dateLabel: 'Dec 4–6, 11–13 & 18–20, 2026',
+        time: '4:00 PM – 4:50 PM',
+        startHour: 16, startMin: 0, endHour: 16, endMin: 50,
+        location: 'Edge at Hudson Yards (30 Hudson Yards, Level 100)',
+        description: 'Live holiday music performed by Juilliard School artists 100 stories above NYC (included with Edge admission).',
+        url: 'https://www.edgenyc.com'
+      },
+      {
+        id: 'edge-nye-party',
+        title: "New Year's Eve 2027 Marquee Skydeck Party at Edge",
+        category: 'nye',
+        area: 'nyc',
+        venueTag: 'Edge NYC',
+        isFree: false,
+        recurring: false,
+        days: [31],
+        dateLabel: 'Thu, Dec 31, 2026 – Jan 1, 2027',
+        time: '9:00 PM+ (21+ · General admission closes 6:00 PM)',
+        startHour: 21, startMin: 0, endHour: 24, endMin: 59,
+        location: 'Edge at Hudson Yards (30 Hudson Yards, Levels 100–101)',
+        description: '21+ Mastercard & TAO Group NYE celebration featuring live DJs, multi-hour open bar, and 360-degree skyline views.',
+        url: 'https://www.edgenyc.com'
+      },
+      {
+        id: 'hy-wells-fargo-carousel',
+        title: 'The Wells Fargo Carousel (Free Rides Pop-Up at Hudson Yards)',
+        category: 'popup',
+        area: 'nyc',
+        venueTag: 'Hudson Yards',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 28 }, (_, i) => i + 3),
+        dateLabel: 'Dec 3 – Dec 30, 2026 (Daily)',
+        time: 'Daily Public Square hours',
+        startHour: 11, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Hudson Yards Public Square & Gardens (just below Edge)',
+        description: 'Free outdoor holiday carousel rides for all ages debuting in the Hudson Yards Public Square & Gardens.',
+        url: 'https://www.hudsonyardsnewyork.com'
+      },
+      {
+        id: 'hy-free-santa',
+        title: 'Free Photos with Santa (The Shops at Hudson Yards)',
+        category: 'popup',
+        area: 'nyc',
+        venueTag: 'Hudson Yards',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 23 }, (_, i) => i + 1).filter(d => {
+          const dow = new Date(2026, 11, d).getDay();
+          return dow >= 1 && dow <= 5;
+        }),
+        dateLabel: 'Weekdays through Dec 23, 2026',
+        time: '5:00 PM – 8:00 PM',
+        startHour: 17, startMin: 0, endHour: 20, endMin: 0,
+        location: 'The Shops at Hudson Yards, Level 3 (near lululemon)',
+        description: 'Free weekday Santa photos on Level 3 inside The Shops & Restaurants at Hudson Yards.',
+        url: 'https://www.hudsonyardsnewyork.com'
+      },
+      {
+        id: 'hy-vessel-shine-bright',
+        title: 'The Vessel Light Shows & "Shine Bright at Hudson Yards"',
+        category: 'art',
+        area: 'nyc',
+        venueTag: 'Hudson Yards',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Nov 16 – Dec 31, 2026 (Through Jan 7, 2027)',
+        time: 'Vessel light shows every 30 min from 4:00 PM daily',
+        startHour: 16, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Hudson Yards Plaza, Vessel & Shops (20 Hudson Yards)',
+        description: 'Free exterior light shows on the Vessel every 30 min starting at 4:00 PM, 2M+ twinkling lights, 18-ft indoor mistletoe, 32-ft illuminated hot air balloon, and seasonal retail pop-ups (Mack Weldon x Pete’s Tavern).',
+        url: 'https://www.hudsonyardsnewyork.com'
+      },
+      {
+        id: 'mus-met-exhibits',
+        title: 'The Met: "Across Wine-Dark Seas", "Krasner & Pollock" & Holiday Crèche',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'The Met',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Wine-Dark Seas opens Dec 20; Tree/Crèche thru Jan 6)',
+        time: 'Museum hours (Closed Dec 25; Pay-What-You-Wish for NY residents)',
+        startHour: 10, startMin: 0, endHour: 17, endMin: 0,
+        location: 'The Metropolitan Museum of Art (1000 Fifth Ave)',
+        description: 'On view Dec 2026: Across Wine-Dark Seas: Art & Identity beyond Ancient Greece (opens Dec 20), Krasner and Pollock: Past Continuous (thru Jan 31), and the Met Christmas Tree, Neapolitan Baroque Crèche & silver Hanukkah menorah (thru Jan 6). Pay-What-You-Wish for NY residents & NY/NJ/CT students.',
+        url: 'https://www.metmuseum.org'
+      },
+      {
+        id: 'mus-moma-exhibits',
+        title: 'MoMA: "Brancusi", Yoko Ono "IMAGINE PEACE" & First Look: Robert Pruitt',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'MoMA',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Robert Pruitt opens Dec 18; Brancusi thru Feb 27)',
+        time: 'Museum hours (Closed Dec 25; free designated hours for NY residents)',
+        startHour: 10, startMin: 30, endHour: 17, endMin: 30,
+        location: 'Museum of Modern Art (11 W 53rd St)',
+        description: 'Featured exhibitions: Brancusi: The Artist and His Studio (6th Fl), Yoko Ono: IMAGINE PEACE, Hyundai Card First Look: Robert Pruitt (opens Dec 18), and R. Buckminster Fuller.',
+        url: 'https://www.moma.org'
+      },
+      {
+        id: 'mus-whitney-free-fri',
+        title: 'Whitney Museum: Free Friday Nights',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Whitney',
+        isFree: true,
+        recurring: false,
+        days: [4, 11, 18],
+        dateLabel: 'Fridays Dec 4, 11 & 18, 2026 (Closed Dec 25)',
+        time: '5:00 PM – 10:00 PM',
+        startHour: 17, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Whitney Museum of American Art (99 Gansevoort St)',
+        description: 'Free admission Friday evenings at the Whitney, featuring Roy Lichtenstein: Like New and ongoing collection galleries.',
+        url: 'https://whitney.org'
+      },
+      {
+        id: 'mus-whitney-exhibits',
+        title: 'Whitney: "Roy Lichtenstein: Like New" & Alex Da Corte Outdoor Pop Art',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Whitney',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Thru May 2027; closed Tuesdays & Dec 25)',
+        time: 'Museum hours',
+        startHour: 10, startMin: 30, endHour: 18, endMin: 0,
+        location: 'Whitney Museum of American Art (99 Gansevoort St)',
+        description: '130-work retrospective Roy Lichtenstein: Like New, "Untitled" (America), and outdoor public commission Alex Da Corte’s Hot Dog with Ketchup.',
+        url: 'https://whitney.org'
+      },
+      {
+        id: 'mus-guggenheim',
+        title: 'Guggenheim: "Taryn Simon", "Guggenheim Pop: 1960 to Now" & Modern Currents',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Guggenheim',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Pop & European Currents thru Jan 10, 2027)',
+        time: 'Museum hours (Closed Dec 25)',
+        startHour: 10, startMin: 30, endHour: 17, endMin: 30,
+        location: 'Solomon R. Guggenheim Museum (1071 Fifth Ave)',
+        description: 'Featuring Taryn Simon: Father Country I Do Love You, Guggenheim Pop: 1960 to Now (Warhol to Cattelan), and Collection in Focus | Modern European Currents.',
+        url: 'https://www.guggenheim.org'
+      },
+      {
+        id: 'mus-amnh',
+        title: 'AMNH: Origami Holiday Tree ("Animal Athletes"), "For the Win" & Exhibits',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'AMNH',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Origami Tree & For the Win thru Jan 3, 2027)',
+        time: '10:00 AM – 5:30 PM (Closed Dec 25; NY/NJ/CT Pay-What-You-Wish)',
+        startHour: 10, startMin: 0, endHour: 17, endMin: 30,
+        location: 'American Museum of Natural History (200 Central Park West)',
+        description: 'Annual 13-ft Origami Holiday Tree ("Animal Athletes"), For the Win: Objects of Sports Excellence, Monarch’s Journey, Impact: End of the Age of Dinosaurs, and Invisible Worlds.',
+        url: 'https://www.amnh.org'
+      },
+      {
+        id: 'mus-brooklyn-van-herpen',
+        title: 'Brooklyn Museum: "Iris van Herpen: Sculpting the Senses" (Final Days)',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Brooklyn Museum',
+        isFree: false,
+        recurring: false,
+        days: [2, 3, 4, 5, 6],
+        dateLabel: 'Thru Sun, Dec 6, 2026',
+        time: 'Museum hours',
+        startHour: 11, startMin: 0, endHour: 18, endMin: 0,
+        location: 'Brooklyn Museum (200 Eastern Pkwy, Brooklyn)',
+        description: 'Final days of the multidisciplinary couture and 3D-printed fashion retrospective by Iris van Herpen.',
+        url: 'https://www.brooklynmuseum.org'
+      },
+      {
+        id: 'mus-brooklyn-exhibits',
+        title: 'Brooklyn Museum: "Art of Manga", "Breaking the Mold" & "Hopi Kachina Dolls"',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Brooklyn Museum',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Wed–Sun; thru early/mid 2027)',
+        time: 'Museum hours (Closed Mon/Tue & Dec 25)',
+        startHour: 11, startMin: 0, endHour: 18, endMin: 0,
+        location: 'Brooklyn Museum (200 Eastern Pkwy, Brooklyn)',
+        description: 'Art of Manga & Manga Before Manga (thru Jan 31), Breaking the Mold: Brooklyn Museum at 200 (thru Feb 7), and Hopi Kachina Dolls: Blessings for a Balanced World.',
+        url: 'https://www.brooklynmuseum.org'
+      },
+      {
+        id: 'mus-frick',
+        title: 'The Frick Collection: "Siena: The Art of Bronze" & Kent Monkman',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Frick',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Siena thru Jan 17; Monkman thru Feb 22, 2027)',
+        time: 'Museum hours (Closed Mon/Tue & Dec 25)',
+        startHour: 10, startMin: 0, endHour: 18, endMin: 0,
+        location: 'The Frick Collection (1 E 70th St)',
+        description: 'Siena: The Art of Bronze, 1450–1500 (~40 Renaissance bronze sculptures) and Kent Monkman: Officer and Laughing Girl.',
+        url: 'https://www.frick.org'
+      },
+      {
+        id: 'mus-morgan-free-fri',
+        title: 'The Morgan Library & Museum: Free Friday Evenings',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Morgan Library',
+        isFree: true,
+        recurring: false,
+        days: [4, 11, 18],
+        dateLabel: 'Fridays Dec 4, 11 & 18, 2026',
+        time: '5:00 PM – 8:00 PM (reservations recommended)',
+        startHour: 17, startMin: 0, endHour: 20, endMin: 0,
+        location: 'The Morgan Library & Museum (225 Madison Ave)',
+        description: 'Free Friday evening admission & programming, featuring Collections Spotlight, Rembrandt’s Lions, Graphic Devotions, and Ragtime: Cakewalk in Pianoland.',
+        url: 'https://www.themorgan.org'
+      },
+      {
+        id: 'mus-morgan-exhibits',
+        title: 'Morgan Library: "Collections Spotlight", "Rembrandt\'s Lions" & "Ragtime"',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Morgan Library',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Closed Mondays & Dec 25)',
+        time: 'Museum hours',
+        startHour: 10, startMin: 30, endHour: 17, endMin: 0,
+        location: 'The Morgan Library & Museum (225 Madison Ave)',
+        description: 'Collections Spotlight (thru Jan 10), Rembrandt’s Lions: Art and Exile in the Dutch Republic, Johan Tobias Sergel, Graphic Devotions, and Ragtime: Cakewalk in Pianoland.',
+        url: 'https://www.themorgan.org'
+      },
+      {
+        id: 'mus-cooper-hewitt',
+        title: 'Cooper Hewitt: "Design Across Time" & Weekly "At the Hearth" Crafts',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Cooper Hewitt',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (At the Hearth weekly holiday craft sessions)',
+        time: 'Museum hours (At the Hearth during evening hours)',
+        startHour: 10, startMin: 0, endHour: 18, endMin: 0,
+        location: 'Cooper Hewitt, Smithsonian Design Museum (2 E 91st St)',
+        description: 'Multi-year Smithsonian 250th installation Design Across Time plus weekly December "At the Hearth" holiday craft-making (e.g., tin ornaments) by the Carnegie Library fireplace.',
+        url: 'https://www.cooperhewitt.org'
+      },
+      {
+        id: 'mus-mcny-free-wed',
+        title: 'MCNY Free Late-Night Wednesdays (Pop-Up Bar, Music & Gingerbread NYC)',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'MCNY',
+        isFree: true,
+        recurring: false,
+        days: [2, 9, 16, 23, 30],
+        dateLabel: 'Wednesdays Dec 2, 9, 16, 23 & 30, 2026',
+        time: '5:00 PM – 9:00 PM (Free admission; pop-up bar & music)',
+        startHour: 17, startMin: 0, endHour: 21, endMin: 0,
+        location: 'Museum of the City of New York (1220 Fifth Ave at 103rd St)',
+        description: 'Expanded Free Late-Night Wednesdays featuring a holiday pop-up bar, music, and free access to Gingerbread NYC: The Great Borough Bake-Off, Halumii Ktapihna, and After Dark.',
+        url: 'https://www.mcny.org'
+      },
+      {
+        id: 'mus-mcny-exhibits',
+        title: 'MCNY: "Gingerbread NYC" Bake-Off, "Halumii Ktapihna" & "After Dark"',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'MCNY',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Gingerbread NYC thru Jan 18, 2027)',
+        time: 'Museum hours (Wed free 5–9 PM; Closed Dec 25)',
+        startHour: 10, startMin: 0, endHour: 17, endMin: 0,
+        location: 'Museum of the City of New York (1220 Fifth Ave)',
+        description: 'Annual Gingerbread NYC: The Great Borough Bake-Off pop-up exhibition, Halumii Ktapihna (Lenape cultures), and The Photography Triennial: After Dark.',
+        url: 'https://www.mcny.org'
+      },
+      {
+        id: 'mus-queens',
+        title: 'Queens Museum: "New York Proud", "Sonia Boyce" & Panorama Archives',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Queens Museum',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Wed–Sun; thru early 2027)',
+        time: 'Museum hours (Suggested donation / Pay-What-You-Wish)',
+        startHour: 11, startMin: 0, endHour: 17, endMin: 0,
+        location: 'Queens Museum (Flushing Meadows Corona Park, Queens)',
+        description: 'Exhibitions on view: New York Proud, Sonia Boyce: Demonstrate, The American Imaginary, Altares Ocultos de Duelo y Memoria, and The Panorama Archives.',
+        url: 'https://queensmuseum.org'
+      },
+      {
+        id: 'mus-intrepid',
+        title: 'Intrepid Museum: Restored WWII FG-1D Corsair, Space Shuttle & Sub',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Intrepid',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 (Daily except Dec 25)',
+        time: '10:00 AM – 5:00 PM',
+        startHour: 10, startMin: 0, endHour: 17, endMin: 0,
+        location: 'Intrepid Museum, Pier 86 (W 46th St & 12th Ave)',
+        description: 'Newly transformed display around a restored WWII FG-1D Corsair fighter-bomber alongside Space Shuttle Enterprise, submarine Growler, and Concorde.',
+        url: 'https://intrepidmuseum.org'
+      },
+      {
+        id: 'mus-nmai-free',
+        title: 'National Museum of the American Indian (Always Free Daily)',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'NMAI',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Daily Dec 2026 (Closed Dec 25)',
+        time: '10:00 AM – 5:00 PM',
+        startHour: 10, startMin: 0, endHour: 17, endMin: 0,
+        location: 'Alexander Hamilton U.S. Custom House (1 Bowling Green)',
+        description: 'Smithsonian’s National Museum of the American Indian in Lower Manhattan — completely free admission every day.',
+        url: 'https://americanindian.si.edu'
+      },
+      {
+        id: 'mus-neue-galerie-free',
+        title: 'Neue Galerie: First Friday Free Admission',
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Neue Galerie',
+        isFree: true,
+        recurring: false,
+        days: [4],
+        dateLabel: 'Fri, Dec 4, 2026',
+        time: '5:00 PM – 8:00 PM',
+        startHour: 17, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Neue Galerie New York (1048 Fifth Ave)',
+        description: 'Monthly First Friday free evening admission to explore Austrian and German art and design.',
+        url: 'https://www.neuegalerie.org'
+      },
+      {
+        id: 'mus-bronx-market',
+        title: "Bronx Museum: First Friday Winter Holiday Market & Loc'd and Lit Pop-Up",
+        category: 'museum',
+        area: 'nyc',
+        venueTag: 'Bronx Museum',
+        isFree: true,
+        recurring: false,
+        days: [4],
+        dateLabel: 'Fri, Dec 4, 2026',
+        time: 'Evening (free admission)',
+        startHour: 17, startMin: 0, endHour: 21, endMin: 0,
+        location: 'The Bronx Museum of the Arts (1040 Grand Concourse, Bronx)',
+        description: 'Free First Friday Winter Holiday Market featuring local author pop-ups (Loc’d and Lit), live DJ sets, family art workshops, and free exhibition access.',
+        url: 'https://bronxmuseum.org'
+      },
+      {
+        id: 'mus-artechouse',
+        title: 'ARTECHOUSE NYC: "Spectacular Factory: The Holiday Multiverse"',
+        category: 'popup',
+        area: 'nyc',
+        venueTag: 'ARTECHOUSE',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Daily timed entry)',
+        time: 'Timed-entry sessions',
+        startHour: 10, startMin: 0, endHour: 22, endMin: 0,
+        location: 'ARTECHOUSE NYC, Chelsea Market (439 W 15th St)',
+        description: 'Immersive tech-driven holiday art pop-up experience with digital candy cane forests, nutcrackers, and drifting interactive snow.',
+        url: 'https://www.artechouse.com'
+      },
+      {
+        id: 'rcmh-rockettes',
+        title: 'Christmas Spectacular Starring the Radio City Rockettes',
+        category: 'broadway',
+        area: 'nyc',
+        venueTag: 'Radio City',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Nov 4, 2026 – Jan 4, 2027 (Daily incl. Dec 25 & Dec 31)',
+        time: '2–5 shows daily (e.g. Dec 24: 11 AM, 2 PM, 5 PM, 8 PM · 90 min, no intermission)',
+        startHour: 14, startMin: 0, endHour: 15, endMin: 30,
+        location: 'Radio City Music Hall (1260 Avenue of the Americas)',
+        description: 'The iconic 90-minute Radio City holiday tradition featuring classic Rockettes precision numbers alongside the new contemporary tap number "Ring" (runs daily through Christmas Eve, Christmas Day, and New Year’s Eve; doors open 1 hour prior).',
+        url: 'https://www.rockettes.com'
+      },
+      {
+        id: 'javits-gnydm',
+        title: 'Greater New York Dental Meeting (GNYDM)',
+        category: 'interactive',
+        area: 'nyc',
+        venueTag: 'Javits Center',
+        isFree: false,
+        recurring: false,
+        days: [1],
+        dateLabel: 'Nov 27 – Tue, Dec 1, 2026 (Final Day)',
+        time: 'Convention hours',
+        startHour: 9, startMin: 0, endHour: 17, endMin: 30,
+        location: 'Javits Center (429 11th Ave)',
+        description: 'Final day of the annual dental and health science convention and exhibition at the Jacob K. Javits Convention Center (trade registration required).',
+        url: 'https://www.javitscenter.com'
+      },
+      {
+        id: 'javits-icsc',
+        title: 'ICSC New York (Retail Real Estate & Marketplaces)',
+        category: 'interactive',
+        area: 'nyc',
+        venueTag: 'Javits Center',
+        isFree: false,
+        recurring: false,
+        days: [8, 9, 10],
+        dateLabel: 'Tue, Dec 8 – Thu, Dec 10, 2026',
+        time: 'Convention hours',
+        startHour: 8, startMin: 30, endHour: 17, endMin: 30,
+        location: 'Javits Center (429 11th Ave)',
+        description: 'Annual dealmaking conference and exhibition for the marketplaces and retail real estate industry (registration required).',
+        url: 'https://www.icsc.com'
+      },
+      {
+        id: 'javits-ai-summit',
+        title: 'The AI Summit New York',
+        category: 'interactive',
+        area: 'nyc',
+        venueTag: 'Javits Center',
+        isFree: false,
+        recurring: false,
+        days: [9, 10],
+        dateLabel: 'Wed, Dec 9 – Thu, Dec 10, 2026',
+        time: 'Conference & Expo hours',
+        startHour: 9, startMin: 0, endHour: 18, endMin: 0,
+        location: 'Javits Center (429 11th Ave)',
+        description: 'Tech and business conference focused on commercial enterprise AI applications, keynotes, and expo booths (registration/pass required).',
+        url: 'https://theaisummit.com'
+      },
+      {
+        id: 'rock-tree-lighting',
+        title: '94th Annual Rockefeller Center Christmas Tree Lighting',
+        category: 'interactive',
+        area: 'nyc',
+        venueTag: 'Rockefeller Ctr',
+        isFree: true,
+        recurring: false,
+        days: [2],
+        dateLabel: 'Wed, Dec 2, 2026',
+        time: 'Evening ceremony (broadcast live on NBC & Peacock)',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Rockefeller Plaza (30 Rockefeller Plaza)',
+        description: 'Official lighting ceremony for the 76-foot Norway spruce from West Edmeston, NY, illuminated with 50,000+ LED lights and topped with a 900-lb Swarovski star (free public viewing along surrounding streets).',
+        url: 'https://www.rockefellercenter.com'
+      },
+      {
+        id: 'rock-tubachristmas',
+        title: 'TubaChristmas at Rockefeller Center',
+        category: 'concert',
+        area: 'nyc',
+        venueTag: 'Rockefeller Ctr',
+        isFree: true,
+        recurring: false,
+        days: [13],
+        dateLabel: 'Sun, Dec 13, 2026',
+        time: 'Afternoon holiday plaza concert',
+        startHour: 15, startMin: 30, endHour: 16, endMin: 45,
+        location: 'Rockefeller Plaza (under the Christmas Tree)',
+        description: 'Annual festive brass tradition bringing together hundreds of tuba and euphonium players performing classic Christmas carols beneath the Rockefeller Center Tree.',
+        url: 'https://www.rockefellercenter.com'
+      },
+      {
+        id: 'rock-the-rink',
+        title: 'The Rink at Rockefeller Center (90th Season) & Après Skate Chalets',
+        category: 'interactive',
+        area: 'nyc',
+        venueTag: 'Rockefeller Ctr',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Through Mar 28, 2027)',
+        time: '9:00 AM – 12:00 AM daily',
+        startHour: 9, startMin: 0, endHour: 23, endMin: 59,
+        location: 'The Rink at Rockefeller Center (30 Rockefeller Plaza)',
+        description: '90th anniversary season of public ice skating beneath the Tree, plus rinkside Holiday Chalets by Balsam Hill and 90th Anniversary Lodges curated by Chef Greg Baxtrom (free to watch from plaza; skating & chalets ticketed).',
+        url: 'https://www.rockefellercenter.com'
+      },
+      {
+        id: 'rock-top-of-rock-holiday',
+        title: 'Top of the Rock Holiday Experience & Santa on The Beam',
+        category: 'popup',
+        area: 'nyc',
+        venueTag: 'Rockefeller Ctr',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 29 }, (_, i) => i + 3),
+        dateLabel: 'Dec 3 – Dec 31, 2026 (Through Jan 3, 2027)',
+        time: 'Observation deck hours',
+        startHour: 10, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Top of the Rock (30 Rockefeller Plaza, 70th Fl)',
+        description: '70-floor observation decks transformed into a North Pole winter wonderland featuring up-close Tree viewing paths, Santa photo ops on The Beam, and Holiday VIP Rock Passes with SKYLIFT access.',
+        url: 'https://www.rockefellercenter.com'
+      },
+      {
         id: 'nye-ball-drop',
         title: "Times Square New Year's Eve Ball Drop & Live Concert (ft. Lainey Wilson)",
         category: 'nye',
@@ -1161,19 +2650,23 @@
       popup: { label: 'Free Pop-Up', dot: 'dot-popup', badge: 'badge-popup' },
       concert: { label: 'Concerts & Music', dot: 'dot-concert', badge: 'badge-concert' },
       broadway: { label: 'Broadway', dot: 'dot-broadway', badge: 'badge-broadway' },
+      sports: { label: 'Sports & Arenas', dot: 'dot-sports', badge: 'badge-sports' },
+      museum: { label: 'Museums & Exhibits', dot: 'dot-museum', badge: 'badge-museum' },
       nye: { label: 'NYE Prep & Drop', dot: 'dot-nye', badge: 'badge-nye' }
     };
 
     const SPECIAL_DAYS = [
-      { day: 21, label: 'Dec 21 · Today + Solstice' },
-      { day: 22, label: 'Dec 22 · Eric Benét / Bway' },
-      { day: 24, label: 'Dec 24 · Markets Close + Xmas Eve' },
-      { day: 25, label: 'Dec 25 · 6 Bway Shows Open' },
-      { day: 27, label: 'Dec 27 · SoHo Pop-Ups' },
-      { day: 28, label: 'Dec 28 · Good Riddance + Mon Bway' },
-      { day: 29, label: 'Dec 29 · Confetti Test' },
-      { day: 30, label: 'Dec 30 · Belinda Carlisle' },
-      { day: 31, label: 'Dec 31 · TSQ + Prospect & Central Park' }
+      { day: 21, label: 'Dec 21 · Solstice + Nets/Duke' },
+      { day: 22, label: 'Dec 22 · Today + NYR/NJD + Jonas' },
+      { day: 23, label: 'Dec 23 · Knicks + Nets + Elf Shelf' },
+      { day: 24, label: 'Dec 24 · Markets + Xmas Eve' },
+      { day: 25, label: 'Dec 25 · Knicks + American Dream' },
+      { day: 26, label: 'Dec 26 · Nets + WWE + TSO' },
+      { day: 27, label: 'Dec 27 · Popcaan + Jets + Knicks' },
+      { day: 28, label: 'Dec 28 · Popcaan + Good Riddance' },
+      { day: 29, label: 'Dec 29 · Rangers + Confetti' },
+      { day: 30, label: 'Dec 30 · Hot 97 + Phish + Belinda' },
+      { day: 31, label: 'Dec 31 · NYE TSQ + Dream + Parks' }
     ];
 
     let state = {
@@ -1217,23 +2710,28 @@
       const dtStart = `${YEAR}12${pad2(day)}T${pad2(ev.startHour)}${pad2(ev.startMin)}00`;
       let endDay = day;
       let endHour = ev.endHour;
-      if (endHour === 24) {
-        endHour = 0;
-        endDay = day + 1;
+      if (endHour >= 24) {
+        endHour -= 24;
+        endDay += 1;
       }
-      const endMonth = endDay > 31 ? 1 : 12;
-      const endYear = endDay > 31 ? YEAR + 1 : YEAR;
+      let endMonth = 12;
+      let endYear = YEAR;
       const normalizedEndDay = endDay > 31 ? 1 : endDay;
+      if (endDay > 31) {
+        endMonth = 1;
+        endYear = YEAR + 1;
+      }
       const dtEnd = `${endYear}${pad2(endMonth)}${pad2(normalizedEndDay)}T${pad2(endHour)}${pad2(ev.endMin)}00`;
 
+      const loc = ev.location.includes('NJ') ? ev.location : `${ev.location}, New York, NY`;
       return [
         'BEGIN:VEVENT',
         `UID:${ev.id}-202612${pad2(day)}@timessquare-free-events`,
-        `DTSTAMP:20261221T115200Z`,
+        `DTSTAMP:20261221T153900Z`,
         `DTSTART;TZID=America/New_York:${dtStart}`,
         `DTEND;TZID=America/New_York:${dtEnd}`,
         `SUMMARY:${ev.title} (${ev.isFree === false ? 'Ticketed' : 'Free'})`,
-        `LOCATION:${ev.location}, New York, NY`,
+        `LOCATION:${loc}`,
         `DESCRIPTION:${ev.description.replace(/\n/g, ' ')}`,
         `URL:${ev.url}`,
         'END:VEVENT'
@@ -1366,8 +2864,8 @@
         });
         evWrap.appendChild(dots);
 
-        // Desktop labels (free first, special events before recurring)
-        const sorted = [...dayEvents].sort(sortFreeFirst);
+        // Desktop labels (prioritize special events first)
+        const sorted = [...dayEvents].sort((a, b) => Number(a.recurring) - Number(b.recurring));
         const list = document.createElement('div');
         list.className = 'hidden sm:flex flex-col gap-1';
         sorted.slice(0, 2).forEach(ev => {
@@ -1395,6 +2893,33 @@
               : ev.id === 'nyc-rockefeller-windows' ? 'Rockefeller Tree'
               : ev.id === 'nyc-arsenal-wreaths' ? 'Arsenal Wreaths'
               : ev.id === 'nyc-dyker-heights' ? 'Dyker Heights'
+              : ev.id === 'ad-santa-dreamland' ? 'Dream Santa'
+              : ev.id === 'ad-nick-halls' ? 'Nick the Halls'
+              : ev.id === 'ad-holiday-square' ? 'Holiday Square'
+              : ev.id === 'esb-eataly-popup' ? 'ESB Eataly'
+              : ev.id === 'esb-lobby-lights' ? 'ESB Lights'
+              : ev.id === 'edge-pinkmas' ? 'Pinkmas @ Edge'
+              : ev.id === 'edge-light-show' ? 'Edge Light Show'
+              : ev.id === 'hy-wells-fargo-carousel' ? 'HY Free Carousel'
+              : ev.id === 'hy-free-santa' ? 'HY Free Santa'
+              : ev.id === 'hy-vessel-shine-bright' ? 'Vessel Lights'
+              : ev.id === 'mus-met-exhibits' ? 'The Met Exhibits'
+              : ev.id === 'mus-moma-exhibits' ? 'MoMA Exhibits'
+              : ev.id === 'mus-whitney-exhibits' ? 'Whitney Exhibits'
+              : ev.id === 'mus-guggenheim' ? 'Guggenheim'
+              : ev.id === 'mus-amnh' ? 'AMNH Origami Tree'
+              : ev.id === 'mus-brooklyn-exhibits' ? 'Brooklyn Museum'
+              : ev.id === 'mus-frick' ? 'The Frick'
+              : ev.id === 'mus-morgan-exhibits' ? 'Morgan Library'
+              : ev.id === 'mus-cooper-hewitt' ? 'Cooper Hewitt'
+              : ev.id === 'mus-mcny-exhibits' ? 'MCNY Gingerbread'
+              : ev.id === 'mus-queens' ? 'Queens Museum'
+              : ev.id === 'mus-intrepid' ? 'Intrepid Museum'
+              : ev.id === 'mus-nmai-free' ? 'NMAI (Always Free)'
+              : ev.id === 'mus-artechouse' ? 'ARTECHOUSE'
+              : ev.id === 'rcmh-rockettes' ? 'Radio City Rockettes'
+              : ev.id === 'rock-the-rink' ? 'Rockefeller Rink'
+              : ev.id === 'rock-top-of-rock-holiday' ? 'Top of Rock Holiday'
               : '12 Bway Hits')
             : ev.title.replace('"MADE OF NOW: DISIVA" Digital Art Screening', 'DISIVA Art')
                       .replace('Army-Navy "Squall in the Square" Pop-Up & Pep Rally', 'Squall in Square')
@@ -1411,6 +2936,70 @@
                       .replace('Kudriya End-of-Year Designer Pop-Up (SoHo)', 'Kudriya Pop-Up')
                       .replace("Prospect Park New Year's Eve Celebration & Fireworks", 'Prospect Park NYE')
                       .replace('Central Park Midnight Fireworks (NYRR Midnight Run)', 'Central Park NYE')
+                      .replace("Seton Hall Men's Basketball vs. Kansas State", 'SHU vs KSU')
+                      .replace('NY Giants vs. San Francisco 49ers (NFL)', 'Giants vs 49ers')
+                      .replace('PWHL: New York Sirens Home Game', 'NY Sirens')
+                      .replace("Seton Hall Men's Basketball vs. NJIT", 'SHU vs NJIT')
+                      .replace('Hockey Knight in Jersey: Penn State vs. Army (NCAA)', 'Penn St vs Army')
+                      .replace("Z100's Jingle Ball 2026 (MSG)", 'Jingle Ball (MSG)')
+                      .replace('Dalvin La Melodia / Amor En Vivo (Prudential Center)', 'Dalvin (Pru)')
+                      .replace('127th Army-Navy Game (Navy vs. Army)', 'Army-Navy (MetLife)')
+                      .replace('MegaBash 2026 by Alex Sensation', 'MegaBash (Pru)')
+                      .replace('NY Jets vs. Denver Broncos (NFL)', 'Jets vs Broncos')
+                      .replace('NJ Devils vs. NY Rangers (NHL)', 'Devils vs Rangers')
+                      .replace('Andrea Bocelli — Romanza 30th Anniversary World Tour', 'Bocelli (MSG)')
+                      .replace('NJ Devils vs. Toronto Maple Leafs (NHL)', 'Devils vs Leafs')
+                      .replace('NJ Devils vs. Boston Bruins (NHL Matinee)', 'Devils vs Bruins')
+                      .replace('NY Giants vs. Cleveland Browns (NFL)', 'Giants vs Browns')
+                      .replace('NJ Devils vs. Nashville Predators (NHL)', 'Devils vs Preds')
+                      .replace('Prime College Hoops Showcase: Duke vs. Texas Tech', 'Duke vs Texas Tech')
+                      .replace('Jonas Brothers — Burning Up Tour All Over Again', 'Jonas Bros (Pru)')
+                      .replace('NY Rangers vs. NJ Devils (NHL)', 'Rangers vs Devils')
+                      .replace('NY Knicks vs. Utah Jazz (NBA)', 'Knicks vs Jazz')
+                      .replace("Seton Hall Men's Basketball vs. St. John's (BIG EAST Opener)", "SHU vs St. John's")
+                      .replace('Christmas Day NBA: NY Knicks vs. San Antonio Spurs', 'Knicks vs Spurs')
+                      .replace('WWE Holiday Live Tour (MSG)', 'WWE Live (MSG)')
+                      .replace('Trans-Siberian Orchestra — "The Ghosts of Christmas Eve"', 'TSO (Pru)')
+                      .replace('NY Jets vs. New England Patriots (NFL)', 'Jets vs Patriots')
+                      .replace('NY Knicks vs. Brooklyn Nets (NBA)', 'Knicks vs Nets')
+                      .replace('NJ Devils vs. Boston Bruins (NHL)', 'Devils vs Bruins')
+                      .replace('NY Rangers vs. Detroit Red Wings (NHL)', 'Rangers vs Wings')
+                      .replace('Phish — "100 Shows at The Garden"', 'Phish (MSG)')
+                      .replace("Phish — New Year's Eve Run (MSG)", 'Phish NYE (MSG)')
+                      .replace('Brent Faiyaz — "I Spent The Night With Brent Faiyaz"', 'Brent Faiyaz')
+                      .replace('Brooklyn Nets vs. Boston Celtics (NBA)', 'Nets vs Celtics')
+                      .replace('Brooklyn Nets vs. Dallas Mavericks (NBA)', 'Nets vs Mavs')
+                      .replace("Ms. Lauryn Hill & Wyclef Jean — 30 Years of Fugees' The Score", 'Lauryn Hill (Barclays)')
+                      .replace('Brooklyn Nets vs. Orlando Magic (NBA)', 'Nets vs Magic')
+                      .replace('Joé Dwet Filé (Barclays Center)', 'Joé Dwet Filé')
+                      .replace('Brooklyn Nets vs. Washington Wizards (NBA)', 'Nets vs Wizards')
+                      .replace('Brooklyn Nets vs. Portland Trail Blazers (NBA)', 'Nets vs Blazers')
+                      .replace('Brooklyn Nets vs. San Antonio Spurs (NBA)', 'Nets vs Spurs')
+                      .replace('Brooklyn Nets vs. New Orleans Pelicans (NBA)', 'Nets vs Pelicans')
+                      .replace('Reggae Fest Presents Popcaan (No Borders)', 'Popcaan (Barclays)')
+                      .replace('Hot 97 Winter Fest (ft. Mary J. Blige & French Montana)', 'Hot 97 Winter Fest')
+                      .replace('Nerdy Holiday Market (American Dream Event Center)', 'Nerdy Market')
+                      .replace('The Sound of Music Sing-A-Long (Dream Live)', 'Sound of Music')
+                      .replace('Elf Shelf: Holiday Spectacular (Dream Live)', 'Elf Shelf (Dream)')
+                      .replace('Christmas Day Open Attractions (American Dream)', 'American Dream Open')
+                      .replace("Noon Year's Eve at Nickelodeon Universe", "Noon Year's Eve")
+                      .replace('NYE 2027 at Dream360° ("The Last Perreo of the Year")', 'Dream360° NYE')
+                      .replace('Santa Claus Visits (Empire State Building 80th Fl)', 'Santa @ ESB')
+                      .replace('ESB Holiday Movie Nights ("Elf" & "Home Alone 2")', 'ESB Movies')
+                      .replace("New Year's Eve Party on the 86th Floor (Empire State Building)", 'ESB 86th Fl NYE')
+                      .replace('Live Juilliard Student Holiday Performances at Edge', 'Juilliard @ Edge')
+                      .replace("New Year's Eve 2027 Marquee Skydeck Party at Edge", 'Edge NYE Party')
+                      .replace('Whitney Museum: Free Friday Nights', 'Whitney Free Fri')
+                      .replace('Brooklyn Museum: "Iris van Herpen: Sculpting the Senses" (Final Days)', 'Iris van Herpen')
+                      .replace('The Morgan Library & Museum: Free Friday Evenings', 'Morgan Free Fri')
+                      .replace('MCNY Free Late-Night Wednesdays (Pop-Up Bar, Music & Gingerbread NYC)', 'MCNY Free Wed')
+                      .replace('Neue Galerie: First Friday Free Admission', 'Neue Free Fri')
+                      .replace("Bronx Museum: First Friday Winter Holiday Market & Loc'd and Lit Pop-Up", 'Bronx Market')
+                      .replace('Greater New York Dental Meeting (GNYDM)', 'GNYDM (Javits)')
+                      .replace('ICSC New York (Retail Real Estate & Marketplaces)', 'ICSC NY (Javits)')
+                      .replace('The AI Summit New York', 'AI Summit (Javits)')
+                      .replace('94th Annual Rockefeller Center Christmas Tree Lighting', 'Tree Lighting (Rock Ctr)')
+                      .replace('TubaChristmas at Rockefeller Center', 'TubaChristmas')
                       .replace("Times Square New Year's Eve Ball Drop & Live Concert (ft. Lainey Wilson)", 'NYE Drop + Lainey Wilson')
                       .replace('Story Of The Year & Silverstein — Camp Screamo Tour', 'Story Of The Year')
                       .replace('ONEUS — 2026 World Tour: Full Moon', 'ONEUS Concert')
@@ -1476,7 +3065,7 @@
       actions.className = 'flex flex-wrap items-center justify-between gap-2 pt-1';
 
       const priceLabel = ev.isFree === false ? 'Ticketed' : 'Free';
-      const areaLabel = ev.area === 'nyc' ? 'NYC' : 'Times Sq';
+      const areaLabel = ev.venueTag || (ev.area === 'nyc' ? 'NYC' : 'Times Sq');
       const catTag = document.createElement('span');
       catTag.className = 'inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]';
       catTag.innerHTML = `<span class="w-2 h-2 rounded-full ${CAT_META[ev.category].dot}"></span>${CAT_META[ev.category].label} · ${areaLabel} · <strong class="text-[var(--foreground)] font-medium">${priceLabel}</strong>`;
@@ -1501,7 +3090,7 @@
       document.getElementById('todayBadge').classList.toggle('hidden', day !== TODAY_DAY);
 
       const dayEvents = getEventsForDay(day);
-      const sorted = [...dayEvents].sort(sortFreeFirst);
+      const sorted = [...dayEvents].sort((a, b) => Number(a.recurring) - Number(b.recurring));
       const sub = document.getElementById('selectedDateSub');
       sub.textContent = sorted.length === 0
         ? 'No matching events scheduled'
@@ -1566,11 +3155,8 @@
         return;
       }
 
-      // Order: free events first, paid events last; within each, recurring first then chronological
+      // Order: recurring ongoing first, then chronological special events
       const ordered = [...filtered].sort((a, b) => {
-        const aPaid = a.isFree === false ? 1 : 0;
-        const bPaid = b.isFree === false ? 1 : 0;
-        if (aPaid !== bPaid) return aPaid - bPaid;
         if (a.recurring !== b.recurring) return a.recurring ? -1 : 1;
         return a.days[0] - b.days[0];
       });
@@ -1584,7 +3170,7 @@
 
         const topLine = document.createElement('div');
         topLine.className = 'flex flex-wrap items-center gap-2';
-        const areaBadge = ev.area === 'nyc' ? 'NYC' : 'Times Sq';
+        const areaBadge = ev.venueTag || (ev.area === 'nyc' ? 'NYC' : 'Times Sq');
         topLine.innerHTML = `
           <span class="text-xs font-semibold text-[var(--primary)]">${ev.dateLabel}</span>
           <span class="text-xs text-[var(--muted-foreground)]">· ${ev.time}</span>
@@ -1671,17 +3257,17 @@
 
     document.getElementById('btnExportAll').addEventListener('click', () => {
       const vevents = [];
-      EVENTS.forEach(ev => {
+      EVENTS.filter(ev => matchesFilters(ev)).forEach(ev => {
         if (ev.recurring) {
-          vevents.push(buildICSForEvent(ev, TODAY_DAY));
+          const repDay = ev.days.includes(TODAY_DAY) ? TODAY_DAY : ev.days[0];
+          vevents.push(buildICSForEvent(ev, repDay));
         } else {
           ev.days.forEach(d => vevents.push(buildICSForEvent(ev, d)));
         }
       });
-      downloadICS('times-square-free-events-dec-2026.ics', vevents);
+      downloadICS('nyc-tsq-arenas-dec-2026.ics', vevents);
     });
 
-    document.getElementById('btnToday').textContent = `Jump to Dec ${TODAY_DAY} (Today)`;
     renderAll();
   </script>
 </body>
