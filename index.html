@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NYC &amp; Times Square Events, Pop-Ups, Concerts &amp; Broadway — December 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #d97706;
+      --link: #2563eb;
+      --chart-1: #0ea5e9;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #ec4899;
+      --chart-5: #8b5cf6;
+      --chart-6: #ef4444;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #1e293b;
+        --border: #334155;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #334155;
+        --secondary-foreground: #f8fafc;
+        --accent: #fbbf24;
+        --link: #60a5fa;
+        --chart-1: #38bdf8;
+        --chart-2: #34d399;
+        --chart-3: #fbbf24;
+        --chart-4: #f472b6;
+        --chart-5: #a78bfa;
+        --chart-6: #f87171;
+      }
+    }
+    .cal-cell {
+      min-height: 86px;
+    }
+    @media (max-width: 639px) {
+      .cal-cell {
+        min-height: 54px;
+      }
+    }
+    .dot-art { background-color: var(--chart-1); }
+    .dot-interactive { background-color: var(--chart-2); }
+    .dot-nye { background-color: var(--chart-3); }
+    .dot-popup { background-color: var(--chart-4); }
+    .dot-concert { background-color: var(--chart-5); }
+    .dot-broadway { background-color: var(--chart-6); }
+    .badge-art {
+      border-left: 3px solid var(--chart-1);
+      background-color: color-mix(in srgb, var(--chart-1) 14%, transparent);
+    }
+    .badge-interactive {
+      border-left: 3px solid var(--chart-2);
+      background-color: color-mix(in srgb, var(--chart-2) 14%, transparent);
+    }
+    .badge-nye {
+      border-left: 3px solid var(--chart-3);
+      background-color: color-mix(in srgb, var(--chart-3) 14%, transparent);
+    }
+    .badge-popup {
+      border-left: 3px solid var(--chart-4);
+      background-color: color-mix(in srgb, var(--chart-4) 14%, transparent);
+    }
+    .badge-concert {
+      border-left: 3px solid var(--chart-5);
+      background-color: color-mix(in srgb, var(--chart-5) 14%, transparent);
+    }
+    .badge-broadway {
+      border-left: 3px solid var(--chart-6);
+      background-color: color-mix(in srgb, var(--chart-6) 14%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
+            NYC &amp; Times Square Events, Pop-Ups &amp; Shows
+          </h1>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            December 2026
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          Free NYC pop-ups, holiday markets, solstice &amp; NYE events, public art, concerts, and free &amp; paid Broadway shows.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--content)] p-0.5 text-xs">
+          <button id="btnViewCal" type="button" class="px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer">
+            Month Grid
+          </button>
+          <button id="btnViewAgenda" type="button" class="px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer">
+            Agenda
+          </button>
+        </div>
+        <button id="btnExportAll" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer">
+          Export .ics
+        </button>
+      </div>
+    </header>
+
+    <!-- Controls Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <!-- Category Filters -->
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 md:pb-0 text-xs" role="group" aria-label="Filter by category">
+        <button data-cat="all" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer">
+          All Events
+        </button>
+        <button data-cat="art" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-art inline-block"></span>
+          Public Art
+        </button>
+        <button data-cat="interactive" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-interactive inline-block"></span>
+          Plaza &amp; Interactive
+        </button>
+        <button data-cat="popup" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-popup inline-block"></span>
+          Free Pop-Ups
+        </button>
+        <button data-cat="concert" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-concert inline-block"></span>
+          Concerts &amp; Music
+        </button>
+        <button data-cat="broadway" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-broadway inline-block"></span>
+          Broadway
+        </button>
+        <button data-cat="nye" class="cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-nye inline-block"></span>
+          NYE Prep &amp; Drop
+        </button>
+      </div>
+
+      <!-- Toggles + Area + Today Jump -->
+      <div class="flex flex-wrap items-center justify-between md:justify-end gap-2.5 text-xs">
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--content)] p-0.5" role="group" aria-label="Filter by area">
+          <button data-area="all" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">All NYC</button>
+          <button data-area="tsq" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">Times Square</button>
+          <button data-area="nyc" type="button" class="area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">Beyond TSQ</button>
+        </div>
+        <label class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] cursor-pointer select-none">
+          <input id="toggleFreeOnly" type="checkbox" class="accent-[var(--primary)] w-3.5 h-3.5 cursor-pointer" />
+          <span>Free only</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] cursor-pointer select-none">
+          <input id="toggleRecurring" type="checkbox" checked class="accent-[var(--primary)] w-3.5 h-3.5 cursor-pointer" />
+          <span>Show daily recurring</span>
+        </label>
+        <button id="btnToday" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+          Jump to Today
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div id="calendarView" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Month Grid -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+          <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">December 2026</h2>
+          <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-art"></span>Art</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-interactive"></span>Plaza</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-popup"></span>Pop-Up</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-concert"></span>Concerts</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-broadway"></span>Broadway</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full dot-nye"></span>NYE</span>
+          </div>
+        </div>
+
+        <!-- Weekday Header -->
+        <div class="grid grid-cols-7 border-b border-[var(--border)] bg-[var(--content)] text-center text-xs font-medium text-[var(--muted-foreground)] py-2">
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+        </div>
+
+        <!-- Days Grid -->
+        <div id="daysGrid" class="grid grid-cols-7 divide-x divide-y divide-[var(--border)]"></div>
+      </div>
+
+      <!-- Selected Day Detail Panel -->
+      <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+        <div class="flex items-start justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div>
+            <div id="selectedDateLabel" class="text-sm sm:text-base font-semibold text-[var(--foreground)]"></div>
+            <div id="selectedDateSub" class="text-xs text-[var(--muted-foreground)] mt-0.5"></div>
+          </div>
+          <span id="todayBadge" class="hidden px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Today
+          </span>
+        </div>
+
+        <div id="dayEventsList" class="space-y-3"></div>
+
+        <!-- Quick Key Dates Jump -->
+        <div class="pt-3 border-t border-[var(--border)]">
+          <div class="text-xs font-medium text-[var(--muted-foreground)] mb-2">Featured Special Dates</div>
+          <div id="quickDates" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Agenda View -->
+    <div id="agendaView" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
+          <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Chronological Schedule</h2>
+          <span id="agendaCount" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+        <div id="agendaList" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- Footer Notes -->
+    <footer class="text-xs text-[var(--muted-foreground)] px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <span>Public plaza events, pop-ups &amp; featured free Broadway series are labeled Free; Broadway theatre productions and venue concerts require tickets (check TKTS Duffy Square for same-day Broadway discounts).</span>
+      <a href="https://www.timessquarenyc.org/events" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline shrink-0">
+        Official Times Square Events &rarr;
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const _now = new Date();
+    const TODAY_DAY = (_now.getFullYear() === 2026 && _now.getMonth() === 11) ? _now.getDate() : 22;
+    const YEAR = 2026;
+    const MONTH = 11; // 0-indexed: 11 = December
+
+    function sortFreeFirst(a, b) {
+      const aPaid = a.isFree === false ? 1 : 0;
+      const bPaid = b.isFree === false ? 1 : 0;
+      if (aPaid !== bPaid) return aPaid - bPaid;
+      return Number(a.recurring) - Number(b.recurring);
+    }
+
+    const EVENTS = [
+      {
+        id: 'wishing-wall',
+        title: "New Year's Eve Wishing Wall",
+        category: 'interactive',
+        recurring: true,
+        days: Array.from({ length: 29 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 1 – Dec 29, 2026 (Closed Dec 25)',
+        time: '11:00 AM – 8:00 PM daily',
+        startHour: 11, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Broadway Plazas (45th–47th Sts)',
+        description: 'Write your wish for 2027 on official confetti paper at the mobile Wishing Wall. Your wish becomes part of the 3,000 lbs of confetti dropped at midnight on New Year’s Eve.',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'giving-machines',
+        title: '"Light the World" Giving Machines Pop-Up',
+        category: 'popup',
+        recurring: true,
+        days: Array.from({ length: 30 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 30, 2026 (Daily)',
+        time: 'Daily (morning through ~10:00 PM)',
+        startHour: 10, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Father Duffy Square (Broadway & 7th Ave, 46th–47th Sts)',
+        description: 'Bright-red interactive charity vending machine pop-up. Free to walk up and explore the touchscreens (optional donations buy meals, vaccines, or supplies for global & local nonprofits).',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'squall-in-square',
+        title: 'Army-Navy "Squall in the Square" Pop-Up & Pep Rally',
+        category: 'popup',
+        recurring: false,
+        days: [11],
+        dateLabel: 'Fri, Dec 11, 2026',
+        time: 'Daytime pre-game plaza challenges & performances',
+        startHour: 11, startMin: 0, endHour: 15, endMin: 0,
+        location: 'Father Duffy Square, Times Square',
+        description: 'Free pre-game pop-up ahead of the 127th Army-Navy Game featuring academy midshipmen/cadets vs. FDNY in pull-up and tug-of-war challenges, academy booths, and musical pep rallies.',
+        url: 'https://www.army-navy-game.com'
+      },
+      {
+        id: 'miniso-wishland',
+        title: 'MINISO "YOYO Wishland Express" Pop-Up Truck',
+        category: 'popup',
+        recurring: false,
+        days: [11, 12],
+        dateLabel: 'Fri, Dec 11 – Sat, Dec 12, 2026',
+        time: '10:00 AM – 2:00 PM fan check-in on Dec 12 (daily truck hours)',
+        startHour: 10, startMin: 0, endHour: 18, endMin: 0,
+        location: '239 W 39th St (near Times Square MINISO, W 42nd & 7th Ave)',
+        description: 'Holiday-themed pop-up truck featuring festive photo ops, a lucky spin wheel, and free first-come, first-served mystery gifts (blind bags, postcards, bells) plus Dec 12 fan party perks.',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'midnight-moment-holzer',
+        title: 'Midnight Moment: Jenny Holzer — "I REMEMBER Joe Brainard"',
+        category: 'art',
+        recurring: true,
+        days: Array.from({ length: 30 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 30, 2026 (Nightly)',
+        time: '11:57 PM – 12:00 AM',
+        startHour: 23, startMin: 57, endHour: 24, endMin: 0,
+        location: 'Synchronized Billboards (41st–49th Sts)',
+        description: 'Presented with Times Square Arts & the NYC AIDS Memorial: 100+ electronic billboards synchronize nightly to display moving-image selections from Joe Brainard’s 1970 book "I Remember".',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'disiva-dec16',
+        title: '"MADE OF NOW: DISIVA" Digital Art Screening',
+        category: 'art',
+        recurring: false,
+        days: [16],
+        dateLabel: 'Wed, Dec 16, 2026',
+        time: '6:30 PM – 6:50 PM',
+        startHour: 18, startMin: 30, endHour: 18, endMin: 50,
+        location: 'Giant LED Billboards at 5 Times Square',
+        description: 'Curated 20-minute public contemporary art screening showcasing digital works from 15 international artists. Viewable free from the pedestrian plazas; no tickets required.',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'numerals-2027',
+        title: '2027 New Year’s Eve Numerals Pop-Up Photo-Op',
+        category: 'popup',
+        recurring: false,
+        days: [17, 18, 19, 20, 21, 22],
+        dateLabel: 'Thu, Dec 17 – Tue, Dec 22, 2026',
+        time: 'Unveiling Dec 17 at 11:00 AM; open street-level display daily',
+        startHour: 11, startMin: 0, endHour: 21, endMin: 0,
+        location: 'Duffy Square (Broadway Plaza, 46th–47th Sts)',
+        description: 'Walk right up to the giant 7-foot-tall glowing LED "2027" numerals for free street-level photos before they are hoisted to the top of One Times Square for New Year’s Eve.',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'disiva-dec17',
+        title: '"MADE OF NOW: DISIVA" Digital Art Screening',
+        category: 'art',
+        recurring: false,
+        days: [17],
+        dateLabel: 'Thu, Dec 17, 2026',
+        time: '1:30 PM – 1:50 PM',
+        startHour: 13, startMin: 30, endHour: 13, endMin: 50,
+        location: 'Giant LED Billboards at 5 Times Square',
+        description: 'Midday 20-minute public digital art screening featuring 15 international contemporary artists across the giant LED screens at 5 Times Square.',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'disiva-dec18',
+        title: '"MADE OF NOW: DISIVA" Digital Art Screening',
+        category: 'art',
+        recurring: false,
+        days: [18],
+        dateLabel: 'Fri, Dec 18, 2026',
+        time: '6:30 PM – 6:50 PM',
+        startHour: 18, startMin: 30, endHour: 18, endMin: 50,
+        location: 'Giant LED Billboards at 5 Times Square',
+        description: 'Final 20-minute public digital art screening of "MADE OF NOW: DISIVA" on the 5 Times Square LED billboards.',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'wishing-wall-online-cutoff',
+        title: 'Online Wishing Wall Cutoff (2026 Confetti)',
+        category: 'interactive',
+        recurring: false,
+        days: [26],
+        dateLabel: 'Sat, Dec 26, 2026',
+        time: 'Online deadline (11:59 PM)',
+        startHour: 23, startMin: 0, endHour: 23, endMin: 59,
+        location: 'Online at TimesSquareNYC.org',
+        description: 'Final day to submit digital wishes online for inclusion in this year’s Dec 31 midnight confetti drop (in-person Wishing Wall remains open through Dec 29).',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'good-riddance-day',
+        title: 'Good Riddance Day',
+        category: 'interactive',
+        recurring: false,
+        days: [28],
+        dateLabel: 'Mon, Dec 28, 2026',
+        time: '12:00 PM – 1:00 PM (traditional plaza window)',
+        startHour: 12, startMin: 0, endHour: 13, endMin: 0,
+        location: 'Broadway Plaza, Times Square',
+        description: 'Annual public tradition where participants write down unwanted memories, regrets, or frustrations from 2026 and symbolically tear or toss them away on stage before the new year.',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'confetti-test',
+        title: "New Year's Eve Confetti Test",
+        category: 'nye',
+        recurring: false,
+        days: [29],
+        dateLabel: 'Tue, Dec 29, 2026',
+        time: '11:00 AM',
+        startHour: 11, startMin: 0, endHour: 11, endMin: 45,
+        location: 'Planet Fitness Center Stage (Broadway Plaza, 45th–46th Sts)',
+        description: 'Organizers publicly test the flutter and airworthiness of the official New Year’s Eve confetti—including wishes collected at the Wishing Wall—ahead of the 3,000-pound midnight drop.',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'ball-test',
+        title: "New Year's Eve Ball Test",
+        category: 'nye',
+        recurring: false,
+        days: [30],
+        dateLabel: 'Wed, Dec 30, 2026',
+        time: 'Public plaza viewing (check TimesSquareNYC.org for exact hour)',
+        startHour: 16, startMin: 0, endHour: 17, endMin: 0,
+        location: 'One Times Square (viewable from plazas)',
+        description: 'Technicians test the lighting, electronics, and raising/lowering mechanism of the iconic New Year’s Eve Ball atop One Times Square.',
+        url: 'https://www.timessquarenyc.org'
+      },
+      {
+        id: 'palladium-gwar',
+        title: 'GWAR — "Gor Gor Must Die"',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [10],
+        dateLabel: 'Thu, Dec 10, 2026',
+        time: 'Doors 5:30 PM / Show 7:00 PM',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 30,
+        location: 'Palladium Times Square (1515 Broadway)',
+        description: 'Live heavy-metal theatrical concert stop at Palladium Times Square.',
+        url: 'https://www.palladiumtimessquare.com'
+      },
+      {
+        id: 'palladium-screamo',
+        title: 'Story Of The Year & Silverstein — Camp Screamo Tour',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [12],
+        dateLabel: 'Sat, Dec 12, 2026',
+        time: 'Doors 6:00 PM / Show 7:00 PM',
+        startHour: 19, startMin: 0, endHour: 23, endMin: 0,
+        location: 'Palladium Times Square (1515 Broadway)',
+        description: 'Co-headlining tour featuring special guests Stand Atlantic and Footballhead.',
+        url: 'https://www.palladiumtimessquare.com'
+      },
+      {
+        id: 'sonyhall-reggae',
+        title: 'Lovers Rock Reggae Live (Matinee)',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [12],
+        dateLabel: 'Sat, Dec 12, 2026',
+        time: 'Doors 1:00 PM / Show 2:00 PM',
+        startHour: 14, startMin: 0, endHour: 16, endMin: 30,
+        location: 'Sony Hall (235 W 46th St)',
+        description: 'Afternoon live reggae concert inside Sony Hall in the heart of the Theater District.',
+        url: 'https://www.sonyhall.com'
+      },
+      {
+        id: 'sonyhall-soulsupper',
+        title: 'Soul Supper: Live Motown & Soul Dining',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [12],
+        dateLabel: 'Sat, Dec 12, 2026',
+        time: 'Doors 6:30 PM / Show 7:30 PM',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Sony Hall (235 W 46th St)',
+        description: 'Evening live Motown and soul vocal showcase at Sony Hall.',
+        url: 'https://www.sonyhall.com'
+      },
+      {
+        id: 'townhall-knights',
+        title: "The Knights Before Christmas (Peoples' Symphony Concerts)",
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [13],
+        dateLabel: 'Sun, Dec 13, 2026',
+        time: '2:00 PM',
+        startHour: 14, startMin: 0, endHour: 16, endMin: 0,
+        location: 'The Town Hall (123 W 43rd St)',
+        description: 'Festive orchestral chamber concert by The Knights presented by Peoples’ Symphony Concerts.',
+        url: 'https://www.thetownhall.org'
+      },
+      {
+        id: 'sonyhall-sinatra',
+        title: 'Candlelight: A Tribute to Frank Sinatra',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [13],
+        dateLabel: 'Sun, Dec 13, 2026',
+        time: 'Multiple evening shows',
+        startHour: 18, startMin: 30, endHour: 20, endMin: 30,
+        location: 'Sony Hall (235 W 46th St)',
+        description: 'Candlelit live tribute performance celebrating classic Frank Sinatra standards.',
+        url: 'https://www.sonyhall.com'
+      },
+      {
+        id: 'sonyhall-jazz',
+        title: 'Liquorice Champagne: A Holiday Jazz Revue',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [14],
+        dateLabel: 'Mon, Dec 14, 2026',
+        time: 'Evening concert',
+        startHour: 20, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Sony Hall (235 W 46th St)',
+        description: 'Seasonal holiday jazz revue performed live at Sony Hall.',
+        url: 'https://www.sonyhall.com'
+      },
+      {
+        id: 'townhall-advent',
+        title: "Joel and Julia's Advent Carolndar",
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [14],
+        dateLabel: 'Mon, Dec 14, 2026',
+        time: '8:00 PM',
+        startHour: 20, startMin: 0, endHour: 22, endMin: 0,
+        location: 'The Town Hall (123 W 43rd St)',
+        description: 'Holiday musical revue and festive caroling concert at The Town Hall.',
+        url: 'https://www.thetownhall.org'
+      },
+      {
+        id: 'townhall-aznavour',
+        title: 'Formidable! Aznavour: The Story Of A Legend',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [15],
+        dateLabel: 'Tue, Dec 15, 2026',
+        time: '8:00 PM',
+        startHour: 20, startMin: 0, endHour: 22, endMin: 0,
+        location: 'The Town Hall (123 W 43rd St)',
+        description: 'Musical tribute concert celebrating the songs and legacy of Charles Aznavour.',
+        url: 'https://www.thetownhall.org'
+      },
+      {
+        id: 'palladium-oneus',
+        title: 'ONEUS — 2026 World Tour: Full Moon',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [16],
+        dateLabel: 'Wed, Dec 16, 2026',
+        time: 'Doors 6:00 PM',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 30,
+        location: 'Palladium Times Square (1515 Broadway)',
+        description: 'K-pop group ONEUS brings their 2026 Full Moon World Tour to Palladium Times Square.',
+        url: 'https://www.palladiumtimessquare.com'
+      },
+      {
+        id: 'sonyhall-momoa',
+        title: 'ÖOF TATATÁ ft. Jason Momoa (Late Show)',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [18],
+        dateLabel: 'Fri, Dec 18, 2026',
+        time: 'Doors 10:30 PM / Show 11:00 PM',
+        startHour: 23, startMin: 0, endHour: 24, endMin: 0,
+        location: 'Sony Hall (235 W 46th St)',
+        description: 'Late-night live rock show featuring Jason Momoa’s band ÖOF TATATÁ with Mike Hayes & Kenny Dale.',
+        url: 'https://www.sonyhall.com'
+      },
+      {
+        id: 'townhall-havasi',
+        title: 'HAVASI Symphonic: Journey of Wonders',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [19],
+        dateLabel: 'Sat, Dec 19, 2026',
+        time: '5:00 PM & 8:00 PM',
+        startHour: 17, startMin: 0, endHour: 22, endMin: 0,
+        location: 'The Town Hall (123 W 43rd St)',
+        description: 'Two symphonic piano concert performances by composer and pianist HAVASI.',
+        url: 'https://www.thetownhall.org'
+      },
+      {
+        id: 'sonyhall-8bit',
+        title: 'The 8-Bit Big Band',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [19],
+        dateLabel: 'Sat, Dec 19, 2026',
+        time: 'Evening & Late Night shows',
+        startHour: 19, startMin: 30, endHour: 23, endMin: 0,
+        location: 'Sony Hall (235 W 46th St)',
+        description: '30-member jazz/pops orchestra performing big-band arrangements of classic video game music.',
+        url: 'https://www.sonyhall.com'
+      },
+      {
+        id: 'sonyhall-candlelight-dec20',
+        title: 'Candlelight: Hans Zimmer (6:30 PM) & Christmas Carols (8:45 PM)',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [20],
+        dateLabel: 'Sun, Dec 20, 2026',
+        time: '6:30 PM & 8:45 PM',
+        startHour: 18, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Sony Hall (235 W 46th St)',
+        description: 'Back-to-back candlelit string concerts: The Best of Hans Zimmer followed by Christmas Carols on Strings.',
+        url: 'https://www.sonyhall.com'
+      },
+      {
+        id: 'tsc-hope-in-dark',
+        title: 'Christmas on Broadway: "Hope in the Dark" Musical Concert',
+        category: 'concert',
+        isFree: true,
+        recurring: false,
+        days: [20, 21, 22],
+        dateLabel: 'Sun, Dec 20 – Tue, Dec 22, 2026',
+        time: 'Evening presentation (free admission; arrive early)',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 0,
+        location: 'Times Square Church / Mark Hellinger Theater (237 W 51st St)',
+        description: 'Free annual Christmas musical production combining live choir, orchestra, film, and theater inside the historic Mark Hellinger Theater (also livestreamed at tsc.nyc).',
+        url: 'https://tsc.nyc'
+      },
+      {
+        id: 'townhall-stella-cole',
+        title: 'Stella Cole & The Sinfonietta: Merry Christmas, Darling',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [21],
+        dateLabel: 'Mon, Dec 21, 2026',
+        time: '7:00 PM',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 0,
+        location: 'The Town Hall (123 W 43rd St)',
+        description: 'Vocalist Stella Cole backed by The Sinfonietta performing holiday standards and jazz classics.',
+        url: 'https://www.thetownhall.org'
+      },
+      {
+        id: 'sonyhall-eric-benet',
+        title: 'Eric Benét w/ special guest Joe Leone',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [22],
+        dateLabel: 'Tue, Dec 22, 2026',
+        time: 'Doors 6:00 PM / Show 8:00 PM',
+        startHour: 20, startMin: 0, endHour: 22, endMin: 30,
+        location: 'Sony Hall (235 W 46th St)',
+        description: 'Grammy-nominated R&B singer Eric Benét live in concert with special guest Joe Leone.',
+        url: 'https://www.sonyhall.com'
+      },
+      {
+        id: 'tsc-christmas-eve',
+        title: 'Times Square Church Christmas Eve Music & Theater Services',
+        category: 'concert',
+        isFree: true,
+        recurring: false,
+        days: [24],
+        dateLabel: 'Thu, Dec 24, 2026',
+        time: '10:00 AM, 1:00 PM & 6:00 PM',
+        startHour: 10, startMin: 0, endHour: 19, endMin: 30,
+        location: 'Times Square Church / Mark Hellinger Theater (237 W 51st St)',
+        description: 'Free Christmas Eve services featuring live holiday choir music and theatrical storytelling; first-come seating plus livestream at tsc.nyc.',
+        url: 'https://tsc.nyc'
+      },
+      {
+        id: 'palladium-belinda',
+        title: 'Belinda Carlisle — "Heavenly Hits"',
+        category: 'concert',
+        isFree: false,
+        recurring: false,
+        days: [30],
+        dateLabel: 'Wed, Dec 30, 2026',
+        time: 'Doors 6:30 PM',
+        startHour: 20, startMin: 0, endHour: 22, endMin: 30,
+        location: 'Palladium Times Square (1515 Broadway)',
+        description: 'Pop icon Belinda Carlisle performs her classic solo and Go-Go’s hits at Palladium Times Square.',
+        url: 'https://www.palladiumtimessquare.com'
+      },
+      {
+        id: 'sing-for-hope-broadway',
+        title: 'Sing for Hope Holiday Pop-Up Concerts (feat. Broadway Performers)',
+        category: 'broadway',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Daily Transit Pop-Ups)',
+        time: 'Afternoon sets (~4:00 PM – 6:00 PM; see singforhope.org)',
+        startHour: 16, startMin: 0, endHour: 18, endMin: 0,
+        location: 'Port Authority Bus Terminal (42nd St & 8th Ave) & NYC Hubs',
+        description: 'Part of 37 free public holiday concerts featuring Broadway performers, Grammy-winning vocalists, Sing Harlem, and Gotham Chorus across Times Square’s Port Authority terminal and NYC transit hubs.',
+        url: 'https://singforhope.org'
+      },
+      {
+        id: 'broadway-under-stars',
+        title: '"Broadway Under the Stars" — Free Cast Performances & Q&As',
+        category: 'broadway',
+        isFree: true,
+        recurring: false,
+        days: [3, 10, 17],
+        dateLabel: 'Thu, Dec 3, 10 & 17, 2026',
+        time: '5:00 PM',
+        startHour: 17, startMin: 0, endHour: 18, endMin: 15,
+        location: 'The Shops at Columbus Circle, 2nd Fl Stage (near Times Square)',
+        description: 'Free weekly Broadway cast performances & Q&As hosted by George Psomas: Dec 3 (The Outsiders, & Juliet, The Fantasticks), Dec 10 (The Lion King, Aladdin, Schmigadoon!), Dec 17 (Chicago, Wanted, The Book of Mormon).',
+        url: 'https://www.theshopsatcolumbuscircle.com'
+      },
+      {
+        id: 'bway-wonderful-life',
+        title: "It's a Wonderful Life: A Live Radio Play (Broadway Limited Run)",
+        category: 'broadway',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Through Jan 3, 2027; dark Dec 25)',
+        time: 'Matinees & Evenings (check Broadway.org holiday schedule)',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 15,
+        location: 'Broadhurst Theatre (235 W 44th St)',
+        description: 'Star-studded holiday Broadway engagement starring Andrew Rannells, Megan Hilty, Tituss Burgess, Harry Hamlin & Lisa Rinna.',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'bway-blue-man',
+        title: 'Blue Man Group: A New Holiday Surprise (Broadway Debut)',
+        category: 'broadway',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Through Jan 3, 2027; incl. Dec 25 7 PM)',
+        time: 'Matinees & Evenings (Dec 25 show at 7:00 PM)',
+        startHour: 19, startMin: 0, endHour: 21, endMin: 0,
+        location: 'Lunt-Fontanne Theatre (205 W 46th St)',
+        description: 'Blue Man Group’s Broadway debut holiday limited engagement blending signature percussion, comedy, and festive seasonal surprises.',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'bway-much-ado',
+        title: 'Much Ado About Nothing (starring Tom Hiddleston & Hayley Atwell)',
+        category: 'broadway',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Through Jan 10, 2027; dark Dec 25)',
+        time: 'Matinees & Evenings (check Broadway.org)',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Winter Garden Theatre (1634 Broadway)',
+        description: 'Jamie Lloyd’s disco-infused Shakespearean revival starring Tom Hiddleston as Benedick and Hayley Atwell as Beatrice.',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'bway-dolly',
+        title: 'DOLLY: A True Original Musical (December Previews)',
+        category: 'broadway',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 27 }, (_, i) => i + 5).filter(d => d !== 25),
+        dateLabel: 'Dec 2026 Previews (Dark Dec 25)',
+        time: 'Evening & Matinee performances (check Broadway.org)',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Broadway Theater District',
+        description: 'New Broadway musical telling Dolly Parton’s life story in her own words; began previews in early December 2026.',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'bway-awake-sing',
+        title: 'Awake and Sing! (Clifford Odets Revival Previews)',
+        category: 'broadway',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 17 }, (_, i) => i + 15).filter(d => d !== 25),
+        dateLabel: 'Mid-Dec – Dec 31, 2026 (Dark Dec 25)',
+        time: 'Evening & Matinee performances (check Broadway.org)',
+        startHour: 19, startMin: 30, endHour: 22, endMin: 0,
+        location: 'Broadway Theater District',
+        description: 'Classic Clifford Odets revival starring Danny Burstein, Jessica Hecht, and Richard Schiff; began previews mid-December 2026.',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'bway-downstate',
+        title: 'Downstate (Limited Broadway Engagement)',
+        category: 'broadway',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => d !== 25),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Final performance Jan 10, 2027)',
+        time: 'Evening & Matinee performances (check Broadway.org)',
+        startHour: 19, startMin: 30, endHour: 21, endMin: 45,
+        location: 'Broadway Theater District',
+        description: 'Bruce Norris’s intense drama directed by Joe Mantello, playing its final weeks through January 10, 2027.',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'bway-blockbusters',
+        title: 'Long-Running Broadway Hits (12 Shows Playing Dec 2026)',
+        category: 'broadway',
+        isFree: false,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Holiday schedules apply Dec 24–31)',
+        time: 'Matinees (1–3 PM) & Evenings (7–8 PM)',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Times Square Broadway Houses (TKTS Discounts at Duffy Square)',
+        description: 'Playing Dec 2026: Wicked (Gershwin), The Lion King (Minskoff), Hamilton (Richard Rodgers), Aladdin (New Amsterdam), MJ The Musical (Neil Simon), Hadestown (Walter Kerr), Chicago (Ambassador), & Juliet (Stephen Sondheim), The Book of Mormon (Eugene O’Neill), The Great Gatsby (Broadway), Maybe Happy Ending & Buena Vista Social Club. Tip: Visit TKTS at Duffy Square for 20–50% off same-day paid tickets or enter official digital lotteries.',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'bway-xmas-eve-matinees',
+        title: 'Broadway Christmas Eve Afternoon Matinees',
+        category: 'broadway',
+        isFree: false,
+        recurring: false,
+        days: [24],
+        dateLabel: 'Thu, Dec 24, 2026',
+        time: '1:00 PM & 2:00 PM Matinees (evenings dark)',
+        startHour: 13, startMin: 0, endHour: 16, endMin: 30,
+        location: 'Broadway Theater District (Times Square)',
+        description: 'Special Christmas Eve afternoon curtain times (evenings dark): Aladdin, Hadestown & The Lion King at 1:00 PM; & Juliet at 2:00 PM; plus afternoon shows for Stranger Things: The First Shadow.',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'bway-xmas-day',
+        title: 'Christmas Day Broadway Performances (6 Shows Open)',
+        category: 'broadway',
+        isFree: false,
+        recurring: false,
+        days: [25],
+        dateLabel: 'Fri, Dec 25, 2026',
+        time: '7:00 PM, 7:30 PM & 8:00 PM',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 30,
+        location: 'Select Times Square Broadway Theatres',
+        description: 'Most Broadway houses are dark on Christmas Day, but select shows play Christmas night: Wicked (7:00 PM), MJ The Musical (7:00 PM), Blue Man Group (7:00 PM), Now You See Me Live (7:00 PM), WANTED (7:30 PM), and Chicago (8:00 PM).',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'bway-extra-monday',
+        title: 'Broadway Christmas Week Added Monday Performances',
+        category: 'broadway',
+        isFree: false,
+        recurring: false,
+        days: [28],
+        dateLabel: 'Mon, Dec 28, 2026',
+        time: 'Added Monday matinees & evening shows',
+        startHour: 19, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Broadway Theater District (Times Square)',
+        description: 'While Broadway is normally dark on Mondays, most productions add special Monday performances on Dec 28 during peak holiday week (verify exact curtain times on Broadway.org).',
+        url: 'https://www.broadway.org'
+      },
+      {
+        id: 'nyc-tomford-popup',
+        title: 'Tom Ford Beauty Holiday Pop-Up (SoHo)',
+        category: 'popup',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 21 }, (_, i) => i + 7),
+        dateLabel: 'Dec 7 – Dec 27, 2026 (Daily)',
+        time: '12:00 PM – 5:00 PM',
+        startHour: 12, startMin: 0, endHour: 17, endMin: 0,
+        location: '122 Prince St, SoHo',
+        description: 'Winter chalet pop-up celebrating Soleil Neige with complimentary scent styling, beauty consultations, and holiday samples.',
+        url: 'https://www.tomfordbeauty.com'
+      },
+      {
+        id: 'nyc-porcelanosa-popup',
+        title: 'Porcelanosa "Your Home Away From Home" Holiday Post Office',
+        category: 'popup',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 30 }, (_, i) => i + 2),
+        dateLabel: 'Dec 2 – Dec 31, 2026 (Daily)',
+        time: 'Showroom hours',
+        startHour: 10, startMin: 0, endHour: 18, endMin: 0,
+        location: 'Porcelanosa Flagship, 202 Fifth Ave (at W 25th St)',
+        description: 'Interactive holiday post office installation where visitors pick limited-edition holiday postcards and mail them anywhere in the world for free.',
+        url: 'https://www.porcelanosa.com'
+      },
+      {
+        id: 'nyc-pacman-popup',
+        title: 'The Pac-Man Pop-Up (45th Anniversary Free Arcade)',
+        category: 'popup',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Open through Jan 2027)',
+        time: 'Macy’s store hours',
+        startHour: 10, startMin: 0, endHour: 21, endMin: 0,
+        location: "Macy's Herald Square, 151 W 34th St (7th Floor)",
+        description: 'Free-to-play immersive retro arcade featuring World’s Largest PAC-MAN, Pixel Bash cabinets, and character photo-ops.',
+        url: 'https://www.macys.com'
+      },
+      {
+        id: 'nyc-meatpacking-forest',
+        title: 'Meatpacking District: Enchanting Holiday Forest',
+        category: 'popup',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Open through Jan)',
+        time: 'All day & evening',
+        startHour: 10, startMin: 0, endHour: 22, endMin: 0,
+        location: 'Meatpacking District Plazas',
+        description: 'Free immersive outdoor winter forest installation and illuminated holiday photo display.',
+        url: 'https://www.meatpacking-district.com'
+      },
+      {
+        id: 'nyc-genesis-first-snow',
+        title: 'First Snow at Genesis House',
+        category: 'popup',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Open through mid-Feb)',
+        time: 'Showroom hours',
+        startHour: 11, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Genesis House, 40A 10th Ave (Meatpacking District)',
+        description: 'Free immersive winter snow-inspired sensory installation inside the Genesis House cultural space.',
+        url: 'https://www.genesishouse.com'
+      },
+      {
+        id: 'nyc-grand-central-fair',
+        title: 'Grand Central Holiday Fair',
+        category: 'interactive',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 24 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 24, 2026 (Closes Christmas Eve)',
+        time: 'Dec 17–23: 10 AM – 8 PM · Dec 24: 10 AM – 6 PM',
+        startHour: 10, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Vanderbilt Hall, Grand Central Terminal',
+        description: 'Free-entry indoor holiday market showcasing independent artisans and makers inside Grand Central Terminal.',
+        url: 'https://www.grandcentralterminal.com'
+      },
+      {
+        id: 'nyc-union-sq-market',
+        title: 'Union Square Holiday Market',
+        category: 'interactive',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 24 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 24, 2026 (Closes 4 PM Dec 24)',
+        time: 'Daily (closes 4:00 PM on Dec 24)',
+        startHour: 11, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Union Square Park (14th St & Broadway)',
+        description: 'Free-admission open-air holiday market featuring dozens of local craft, gift, and seasonal food vendors.',
+        url: 'https://www.urbanspacenyc.com'
+      },
+      {
+        id: 'nyc-bryant-park-village',
+        title: 'Bank of America Winter Village at Bryant Park',
+        category: 'interactive',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Shops open through Jan 3, 2027)',
+        time: 'Mon–Fri 11 AM–8 PM · Sat–Sun 10 AM–8 PM · Dec 25: 12–5 PM',
+        startHour: 11, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Bryant Park (40th–42nd Sts & 6th Ave)',
+        description: 'Free to browse open-air holiday shops and watch skaters at the rink (ice skating/rentals optional & ticketed).',
+        url: 'https://bryantpark.org'
+      },
+      {
+        id: 'nyc-rockefeller-windows',
+        title: 'Rockefeller Center Christmas Tree & Fifth Ave Holiday Windows',
+        category: 'art',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Through mid-Jan 2027)',
+        time: 'Tree lit 5:00 AM – 1:00 AM (24 hrs Dec 25; 5 AM – 9 PM Dec 31)',
+        startHour: 17, startMin: 0, endHour: 23, endMin: 0,
+        location: 'Rockefeller Plaza & Fifth Ave (49th–59th Sts)',
+        description: 'Free self-guided viewing of the Rockefeller Center Tree, animated Fifth Avenue store windows (Saks, Bergdorf Goodman, Cartier), plus Hudson Yards & Brookfield Place lights.',
+        url: 'https://www.rockefellercenter.com'
+      },
+      {
+        id: 'nyc-arsenal-wreaths',
+        title: '44th Annual Wreath Interpretations (Arsenal Gallery)',
+        category: 'art',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1).filter(d => {
+          const dow = new Date(2026, 11, d).getDay();
+          return dow >= 1 && dow <= 5 && d !== 25;
+        }),
+        dateLabel: 'Weekdays Dec 1 – Dec 31, 2026 (Closed Dec 25)',
+        time: '9:00 AM – 5:00 PM',
+        startHour: 9, startMin: 0, endHour: 17, endMin: 0,
+        location: 'Arsenal Gallery, Central Park (64th St & 5th Ave)',
+        description: 'Free NYC Parks holiday exhibition featuring dozens of imaginative, handcrafted wreaths made from unconventional materials.',
+        url: 'https://www.nycgovparks.org'
+      },
+      {
+        id: 'nyc-dyker-heights',
+        title: 'Dyker Heights Christmas Lights (Self-Guided Tour)',
+        category: 'art',
+        area: 'nyc',
+        isFree: true,
+        recurring: true,
+        days: Array.from({ length: 31 }, (_, i) => i + 1),
+        dateLabel: 'Dec 1 – Dec 31, 2026 (Nightly)',
+        time: 'Dusk through ~9:00 PM – 10:00 PM',
+        startHour: 17, startMin: 30, endHour: 21, endMin: 30,
+        location: 'Dyker Heights, Brooklyn (11th–13th Aves, 83rd–86th Sts)',
+        description: 'Free self-guided neighborhood walk through Brooklyn’s famously elaborate homeowner holiday light displays.',
+        url: 'https://www.nyctourism.com'
+      },
+      {
+        id: 'nyc-winteramble',
+        title: 'Winter Solstice: 5th Annual WinteRamble Lantern Procession',
+        category: 'art',
+        area: 'nyc',
+        isFree: true,
+        recurring: false,
+        days: [21],
+        dateLabel: 'Mon, Dec 21, 2026 (Winter Solstice)',
+        time: '5:00 PM (with pre-event mini-lantern workshops)',
+        startHour: 17, startMin: 0, endHour: 18, endMin: 30,
+        location: 'Lincoln Square / Broadway',
+        description: 'Free neighborhood solstice procession featuring towering illuminated "Frost Giants" lantern puppets by Processional Arts Workshop and live thumb-piano music.',
+        url: 'https://www.lincolnsquarebid.org'
+      },
+      {
+        id: 'nyc-elizabeth-solstice',
+        title: 'Winter Solstice at Elizabeth Street Garden',
+        category: 'interactive',
+        area: 'nyc',
+        isFree: true,
+        recurring: false,
+        days: [21],
+        dateLabel: 'Mon, Dec 21, 2026 (Winter Solstice)',
+        time: '6:00 PM – 8:00 PM (Bell-ringing at 6:30 PM)',
+        startHour: 18, startMin: 0, endHour: 20, endMin: 0,
+        location: 'Elizabeth Street Garden (Nolita)',
+        description: 'Free community solstice gathering with a collective bell-ringing ceremony at 6:30 PM (bring a bell), plus free hot cocoa and cookies.',
+        url: 'https://www.elizabethstreetgarden.com'
+      },
+      {
+        id: 'nyc-make-music-winter',
+        title: 'Make Music Winter (Free Citywide Solstice Festival)',
+        category: 'concert',
+        area: 'nyc',
+        isFree: true,
+        recurring: false,
+        days: [21],
+        dateLabel: 'Mon, Dec 21, 2026 (Winter Solstice)',
+        time: 'Afternoon & Evening (various borough times)',
+        startHour: 14, startMin: 0, endHour: 19, endMin: 0,
+        location: 'Citywide (The Met steps, Astor Place & across NYC boroughs)',
+        description: 'Free participatory outdoor winter solstice music festival featuring marching bands, a harmonica jam outside The Met, and color-coded handbell ringing in Astor Place.',
+        url: 'https://makemusicny.org'
+      },
+      {
+        id: 'nyc-st-john-solstice',
+        title: 'Cathedral of St. John the Divine Solstice Celebration',
+        category: 'art',
+        area: 'nyc',
+        isFree: true,
+        recurring: false,
+        days: [21],
+        dateLabel: 'Mon, Dec 21, 2026 (Winter Solstice)',
+        time: 'Afternoon program',
+        startHour: 16, startMin: 0, endHour: 17, endMin: 30,
+        location: 'Cathedral of St. John the Divine (1047 Amsterdam Ave)',
+        description: 'Free afternoon solstice gathering inside the nave featuring poetry readings by Marie Howe and David Groff, live music, and collective bell-ringing.',
+        url: 'https://www.stjohndivine.org'
+      },
+      {
+        id: 'nyc-kudriya-popup',
+        title: 'Kudriya End-of-Year Designer Pop-Up (SoHo)',
+        category: 'popup',
+        area: 'nyc',
+        isFree: true,
+        recurring: false,
+        days: [27],
+        dateLabel: 'Sun, Dec 27, 2026',
+        time: 'Daytime pop-up showcase',
+        startHour: 12, startMin: 0, endHour: 18, endMin: 0,
+        location: 'Flying Solo, SoHo',
+        description: 'Free-entry post-Christmas Sunday pop-up featuring independent fashion designers and local creator booths.',
+        url: 'https://www.eventbrite.com'
+      },
+      {
+        id: 'nyc-prospect-park-nye',
+        title: "Prospect Park New Year's Eve Celebration & Fireworks",
+        category: 'nye',
+        area: 'nyc',
+        isFree: true,
+        recurring: false,
+        days: [31],
+        dateLabel: 'Thu, Dec 31, 2026 – Jan 1, 2027',
+        time: '10:00 PM Live Entertainment · 12:00 AM Fireworks',
+        startHour: 22, startMin: 0, endHour: 24, endMin: 30,
+        location: 'Grand Army Plaza, Prospect Park, Brooklyn',
+        description: 'Free family-friendly Brooklyn New Year’s Eve celebration with live music starting at 10:00 PM and midnight fireworks.',
+        url: 'https://www.prospectpark.org'
+      },
+      {
+        id: 'nyc-central-park-nye',
+        title: 'Central Park Midnight Fireworks (NYRR Midnight Run)',
+        category: 'nye',
+        area: 'nyc',
+        isFree: true,
+        recurring: false,
+        days: [31],
+        dateLabel: 'Thu, Dec 31, 2026 – Jan 1, 2027',
+        time: '11:59 PM Countdown · 12:00 AM Fireworks',
+        startHour: 23, startMin: 45, endHour: 24, endMin: 15,
+        location: 'Central Park (near Naumburg Bandshell)',
+        description: 'Midnight fireworks light up the sky over Central Park at 12:00 AM to launch the NYRR Midnight Run (free to watch the fireworks; 4-mile race entry requires NYRR registration).',
+        url: 'https://www.nyrr.org'
+      },
+      {
+        id: 'nye-ball-drop',
+        title: "Times Square New Year's Eve Ball Drop & Live Concert (ft. Lainey Wilson)",
+        category: 'nye',
+        isFree: true,
+        recurring: false,
+        days: [31],
+        dateLabel: 'Thu, Dec 31, 2026 – Jan 1, 2027',
+        time: 'Viewing pens open ~3:00 PM; Ball Drop at 12:00 AM',
+        startHour: 15, startMin: 0, endHour: 24, endMin: 0,
+        location: 'Broadway & 7th Ave Viewing Pens (or free live webcast)',
+        description: 'Free, first-come, first-served street-level viewing of the official Countdown Stage performances—headlined right before midnight by Lainey Wilson alongside hosts Ryan Seacrest & Rita Ora—plus the Ball Drop and 3,000-lb confetti release.',
+        url: 'https://www.timessquarenyc.org'
+      }
+    ];
+
+    const CAT_META = {
+      art: { label: 'Public Art', dot: 'dot-art', badge: 'badge-art' },
+      interactive: { label: 'Plaza & Interactive', dot: 'dot-interactive', badge: 'badge-interactive' },
+      popup: { label: 'Free Pop-Up', dot: 'dot-popup', badge: 'badge-popup' },
+      concert: { label: 'Concerts & Music', dot: 'dot-concert', badge: 'badge-concert' },
+      broadway: { label: 'Broadway', dot: 'dot-broadway', badge: 'badge-broadway' },
+      nye: { label: 'NYE Prep & Drop', dot: 'dot-nye', badge: 'badge-nye' }
+    };
+
+    const SPECIAL_DAYS = [
+      { day: 21, label: 'Dec 21 · Today + Solstice' },
+      { day: 22, label: 'Dec 22 · Eric Benét / Bway' },
+      { day: 24, label: 'Dec 24 · Markets Close + Xmas Eve' },
+      { day: 25, label: 'Dec 25 · 6 Bway Shows Open' },
+      { day: 27, label: 'Dec 27 · SoHo Pop-Ups' },
+      { day: 28, label: 'Dec 28 · Good Riddance + Mon Bway' },
+      { day: 29, label: 'Dec 29 · Confetti Test' },
+      { day: 30, label: 'Dec 30 · Belinda Carlisle' },
+      { day: 31, label: 'Dec 31 · TSQ + Prospect & Central Park' }
+    ];
+
+    let state = {
+      view: 'calendar', // 'calendar' | 'agenda'
+      category: 'all',
+      area: 'all', // 'all' | 'tsq' | 'nyc'
+      showRecurring: true,
+      freeOnly: false,
+      selectedDay: TODAY_DAY
+    };
+
+    function matchesFilters(ev) {
+      if (state.category !== 'all' && ev.category !== state.category) return false;
+      const evArea = ev.area || 'tsq';
+      if (state.area !== 'all' && evArea !== state.area) return false;
+      if (!state.showRecurring && ev.recurring) return false;
+      if (state.freeOnly && ev.isFree === false) return false;
+      return true;
+    }
+
+    function getEventsForDay(day) {
+      return EVENTS.filter(ev => matchesFilters(ev) && ev.days.includes(day));
+    }
+
+    function formatDateFull(day) {
+      const d = new Date(YEAR, MONTH, day);
+      return d.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function buildICSForEvent(ev, specificDay) {
+      const day = specificDay || ev.days[0];
+      const dtStart = `${YEAR}12${pad2(day)}T${pad2(ev.startHour)}${pad2(ev.startMin)}00`;
+      let endDay = day;
+      let endHour = ev.endHour;
+      if (endHour === 24) {
+        endHour = 0;
+        endDay = day + 1;
+      }
+      const endMonth = endDay > 31 ? 1 : 12;
+      const endYear = endDay > 31 ? YEAR + 1 : YEAR;
+      const normalizedEndDay = endDay > 31 ? 1 : endDay;
+      const dtEnd = `${endYear}${pad2(endMonth)}${pad2(normalizedEndDay)}T${pad2(endHour)}${pad2(ev.endMin)}00`;
+
+      return [
+        'BEGIN:VEVENT',
+        `UID:${ev.id}-202612${pad2(day)}@timessquare-free-events`,
+        `DTSTAMP:20261221T115200Z`,
+        `DTSTART;TZID=America/New_York:${dtStart}`,
+        `DTEND;TZID=America/New_York:${dtEnd}`,
+        `SUMMARY:${ev.title} (${ev.isFree === false ? 'Ticketed' : 'Free'})`,
+        `LOCATION:${ev.location}, New York, NY`,
+        `DESCRIPTION:${ev.description.replace(/\n/g, ' ')}`,
+        `URL:${ev.url}`,
+        'END:VEVENT'
+      ].join('\r\n');
+    }
+
+    function downloadICS(filename, vevents) {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Times Square Free Events Calendar//EN',
+        'CALSCALE:GREGORIAN',
+        'X-WR-CALNAME:Times Square Free Events (Dec 2026)',
+        'X-WR-TIMEZONE:America/New_York',
+        ...vevents,
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderControls() {
+      // View toggle
+      const calActive = state.view === 'calendar';
+      const btnCal = document.getElementById('btnViewCal');
+      const btnAg = document.getElementById('btnViewAgenda');
+      btnCal.className = `px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
+        calActive ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+      }`;
+      btnAg.className = `px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
+        !calActive ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+      }`;
+
+      document.getElementById('calendarView').classList.toggle('hidden', !calActive);
+      document.getElementById('agendaView').classList.toggle('hidden', calActive);
+
+      // Category buttons
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === state.category;
+        btn.className = `cat-btn px-3 py-1.5 rounded-full border font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+        }`;
+      });
+
+      // Area buttons
+      document.querySelectorAll('.area-btn').forEach(btn => {
+        const active = btn.dataset.area === state.area;
+        btn.className = `area-btn px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }`;
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('daysGrid');
+      grid.innerHTML = '';
+
+      const firstWeekday = new Date(YEAR, MONTH, 1).getDay(); // 2 = Tue
+      const daysInMonth = new Date(YEAR, MONTH + 1, 0).getDate(); // 31
+      const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+
+      for (let i = 0; i < totalCells; i++) {
+        const day = i - firstWeekday + 1;
+        const cell = document.createElement('button');
+        cell.type = 'button';
+
+        if (day < 1 || day > daysInMonth) {
+          cell.className = 'cal-cell bg-[var(--content)] opacity-50 p-1.5 text-left cursor-default';
+          cell.disabled = true;
+          grid.appendChild(cell);
+          continue;
+        }
+
+        const dayEvents = getEventsForDay(day);
+        const isToday = day === TODAY_DAY;
+        const isSelected = day === state.selectedDay;
+        const isPast = day < TODAY_DAY;
+
+        cell.className = `cal-cell p-1.5 sm:p-2 text-left flex flex-col justify-between transition-colors cursor-pointer focus:outline-none ${
+          isSelected
+            ? 'bg-[var(--secondary)] ring-2 ring-inset ring-[var(--primary)]'
+            : 'bg-[var(--card)] hover:bg-[var(--content)]'
+        } ${isPast && !isSelected ? 'opacity-65' : ''}`;
+
+        // Top row: day number + today dot
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-1 w-full';
+
+        const num = document.createElement('span');
+        num.className = `text-xs font-semibold inline-flex items-center justify-center w-6 h-6 rounded-full ${
+          isToday
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'text-[var(--foreground)]'
+        }`;
+        num.textContent = day;
+        top.appendChild(num);
+
+        if (dayEvents.some(e => !e.recurring)) {
+          const star = document.createElement('span');
+          star.className = 'text-xs font-semibold text-[var(--accent)] hidden sm:inline';
+          star.title = 'Special date event';
+          star.textContent = '★';
+          top.appendChild(star);
+        }
+        cell.appendChild(top);
+
+        // Events preview: dots on mobile, compact badges on sm+
+        const evWrap = document.createElement('div');
+        evWrap.className = 'mt-1 w-full';
+
+        // Mobile dots
+        const dots = document.createElement('div');
+        dots.className = 'flex sm:hidden flex-wrap gap-1 mt-1';
+        dayEvents.slice(0, 4).forEach(ev => {
+          const d = document.createElement('span');
+          d.className = `w-2 h-2 rounded-full ${CAT_META[ev.category].dot}`;
+          dots.appendChild(d);
+        });
+        evWrap.appendChild(dots);
+
+        // Desktop labels (free first, special events before recurring)
+        const sorted = [...dayEvents].sort(sortFreeFirst);
+        const list = document.createElement('div');
+        list.className = 'hidden sm:flex flex-col gap-1';
+        sorted.slice(0, 2).forEach(ev => {
+          const pill = document.createElement('div');
+          pill.className = `text-xs leading-tight px-1.5 py-0.5 rounded truncate text-[var(--foreground)] ${CAT_META[ev.category].badge}`;
+          pill.textContent = ev.recurring
+            ? (ev.id === 'wishing-wall' ? 'Wishing Wall'
+              : ev.id === 'giving-machines' ? 'Giving Machines'
+              : ev.id === 'midnight-moment-holzer' ? 'Midnight Moment'
+              : ev.id === 'sing-for-hope-broadway' ? 'Free Bway Pop-Up'
+              : ev.id === 'bway-wonderful-life' ? 'Wonderful Life'
+              : ev.id === 'bway-blue-man' ? 'Blue Man Group'
+              : ev.id === 'bway-much-ado' ? 'Much Ado (Bway)'
+              : ev.id === 'bway-dolly' ? 'DOLLY Musical'
+              : ev.id === 'bway-awake-sing' ? 'Awake and Sing!'
+              : ev.id === 'bway-downstate' ? 'Downstate'
+              : ev.id === 'nyc-tomford-popup' ? 'Tom Ford Pop-Up'
+              : ev.id === 'nyc-porcelanosa-popup' ? 'Porcelanosa'
+              : ev.id === 'nyc-pacman-popup' ? 'Pac-Man Arcade'
+              : ev.id === 'nyc-meatpacking-forest' ? 'Holiday Forest'
+              : ev.id === 'nyc-genesis-first-snow' ? 'Genesis First Snow'
+              : ev.id === 'nyc-grand-central-fair' ? 'Grand Central Fair'
+              : ev.id === 'nyc-union-sq-market' ? 'Union Sq Market'
+              : ev.id === 'nyc-bryant-park-village' ? 'Bryant Park'
+              : ev.id === 'nyc-rockefeller-windows' ? 'Rockefeller Tree'
+              : ev.id === 'nyc-arsenal-wreaths' ? 'Arsenal Wreaths'
+              : ev.id === 'nyc-dyker-heights' ? 'Dyker Heights'
+              : '12 Bway Hits')
+            : ev.title.replace('"MADE OF NOW: DISIVA" Digital Art Screening', 'DISIVA Art')
+                      .replace('Army-Navy "Squall in the Square" Pop-Up & Pep Rally', 'Squall in Square')
+                      .replace('MINISO "YOYO Wishland Express" Pop-Up Truck', 'MINISO Pop-Up')
+                      .replace('2027 New Year’s Eve Numerals Pop-Up Photo-Op', '2027 Numerals')
+                      .replace('"Broadway Under the Stars" — Free Cast Performances & Q&As', 'Bway Under Stars')
+                      .replace('Broadway Christmas Eve Afternoon Matinees', 'Xmas Eve Matinees')
+                      .replace('Christmas Day Broadway Performances (6 Shows Open)', 'Xmas Day Bway (6)')
+                      .replace('Broadway Christmas Week Added Monday Performances', 'Mon Bway Shows')
+                      .replace('Winter Solstice: 5th Annual WinteRamble Lantern Procession', 'WinteRamble')
+                      .replace('Winter Solstice at Elizabeth Street Garden', 'Elizabeth Solstice')
+                      .replace('Make Music Winter (Free Citywide Solstice Festival)', 'Make Music Winter')
+                      .replace('Cathedral of St. John the Divine Solstice Celebration', 'St. John Solstice')
+                      .replace('Kudriya End-of-Year Designer Pop-Up (SoHo)', 'Kudriya Pop-Up')
+                      .replace("Prospect Park New Year's Eve Celebration & Fireworks", 'Prospect Park NYE')
+                      .replace('Central Park Midnight Fireworks (NYRR Midnight Run)', 'Central Park NYE')
+                      .replace("Times Square New Year's Eve Ball Drop & Live Concert (ft. Lainey Wilson)", 'NYE Drop + Lainey Wilson')
+                      .replace('Story Of The Year & Silverstein — Camp Screamo Tour', 'Story Of The Year')
+                      .replace('ONEUS — 2026 World Tour: Full Moon', 'ONEUS Concert')
+                      .replace('ÖOF TATATÁ ft. Jason Momoa (Late Show)', 'Jason Momoa Band')
+                      .replace('Christmas on Broadway: "Hope in the Dark" Musical Concert', 'Free Xmas Musical')
+                      .replace('Times Square Church Christmas Eve Music & Theater Services', 'Free Xmas Eve Music')
+                      .replace('Belinda Carlisle — "Heavenly Hits"', 'Belinda Carlisle')
+                      .replace("New Year's Eve ", '')
+                      .replace('Online Wishing Wall Cutoff (2026 Confetti)', 'Online Cutoff');
+          list.appendChild(pill);
+        });
+        if (sorted.length > 2) {
+          const more = document.createElement('div');
+          more.className = 'text-xs text-[var(--muted-foreground)] px-1';
+          more.textContent = `+${sorted.length - 2} more`;
+          list.appendChild(more);
+        }
+        evWrap.appendChild(list);
+
+        cell.appendChild(evWrap);
+        cell.addEventListener('click', () => {
+          state.selectedDay = day;
+          renderGrid();
+          renderDayDetail();
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    function createEventCard(ev, specificDay) {
+      const card = document.createElement('div');
+      card.className = `rounded-lg p-3 border border-[var(--border)] ${CAT_META[ev.category].badge} space-y-2`;
+
+      const header = document.createElement('div');
+      header.className = 'flex items-start justify-between gap-2';
+
+      const title = document.createElement('h3');
+      title.className = 'text-sm font-semibold text-[var(--foreground)] leading-snug';
+      title.textContent = ev.title;
+      header.appendChild(title);
+
+      const badge = document.createElement('span');
+      badge.className = 'shrink-0 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]';
+      badge.textContent = ev.recurring ? 'Daily' : 'Special';
+      header.appendChild(badge);
+      card.appendChild(header);
+
+      const meta = document.createElement('div');
+      meta.className = 'text-xs text-[var(--muted-foreground)] space-y-1';
+      meta.innerHTML = `
+        <div><strong class="text-[var(--foreground)] font-medium">When:</strong> ${ev.time}</div>
+        <div><strong class="text-[var(--foreground)] font-medium">Where:</strong> ${ev.location}</div>
+      `;
+      card.appendChild(meta);
+
+      const desc = document.createElement('p');
+      desc.className = 'text-xs text-[var(--foreground)] leading-relaxed';
+      desc.textContent = ev.description;
+      card.appendChild(desc);
+
+      const actions = document.createElement('div');
+      actions.className = 'flex flex-wrap items-center justify-between gap-2 pt-1';
+
+      const priceLabel = ev.isFree === false ? 'Ticketed' : 'Free';
+      const areaLabel = ev.area === 'nyc' ? 'NYC' : 'Times Sq';
+      const catTag = document.createElement('span');
+      catTag.className = 'inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]';
+      catTag.innerHTML = `<span class="w-2 h-2 rounded-full ${CAT_META[ev.category].dot}"></span>${CAT_META[ev.category].label} · ${areaLabel} · <strong class="text-[var(--foreground)] font-medium">${priceLabel}</strong>`;
+      actions.appendChild(catTag);
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--secondary)] transition-colors cursor-pointer';
+      addBtn.textContent = '+ Add .ics';
+      addBtn.addEventListener('click', () => {
+        downloadICS(`${ev.id}-dec-${specificDay || ev.days[0]}.ics`, [buildICSForEvent(ev, specificDay)]);
+      });
+      actions.appendChild(addBtn);
+
+      card.appendChild(actions);
+      return card;
+    }
+
+    function renderDayDetail() {
+      const day = state.selectedDay;
+      document.getElementById('selectedDateLabel').textContent = formatDateFull(day);
+      document.getElementById('todayBadge').classList.toggle('hidden', day !== TODAY_DAY);
+
+      const dayEvents = getEventsForDay(day);
+      const sorted = [...dayEvents].sort(sortFreeFirst);
+      const sub = document.getElementById('selectedDateSub');
+      sub.textContent = sorted.length === 0
+        ? 'No matching events scheduled'
+        : `${sorted.length} event${sorted.length === 1 ? '' : 's'} scheduled`;
+
+      const list = document.getElementById('dayEventsList');
+      list.innerHTML = '';
+
+      if (day === 25) {
+        const note = document.createElement('div');
+        note.className = 'text-xs p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]';
+        note.textContent = 'Note: The in-person Wishing Wall is closed on Christmas Day (Dec 25). Midnight Moment still runs 11:57 PM – 12:00 AM.';
+        list.appendChild(note);
+      }
+
+      if (sorted.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'text-xs p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] text-center';
+        empty.textContent = state.showRecurring
+          ? 'No events match your current category filter on this date.'
+          : 'No one-off special events on this date. Enable "Show daily recurring" to view the Wishing Wall and Midnight Moment.';
+        list.appendChild(empty);
+      } else {
+        sorted.forEach(ev => list.appendChild(createEventCard(ev, day)));
+      }
+
+      // Quick jump buttons
+      const qWrap = document.getElementById('quickDates');
+      qWrap.innerHTML = '';
+      SPECIAL_DAYS.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const active = item.day === state.selectedDay;
+        b.className = `px-2 py-1 rounded-md border transition-colors cursor-pointer ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+        }`;
+        b.textContent = item.label;
+        b.addEventListener('click', () => {
+          state.selectedDay = item.day;
+          renderGrid();
+          renderDayDetail();
+        });
+        qWrap.appendChild(b);
+      });
+    }
+
+    function renderAgenda() {
+      const list = document.getElementById('agendaList');
+      list.innerHTML = '';
+
+      const filtered = EVENTS.filter(ev => matchesFilters(ev));
+
+      document.getElementById('agendaCount').textContent = `${filtered.length} program${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'text-xs p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] text-center';
+        empty.textContent = 'No events match your current filters.';
+        list.appendChild(empty);
+        return;
+      }
+
+      // Order: free events first, paid events last; within each, recurring first then chronological
+      const ordered = [...filtered].sort((a, b) => {
+        const aPaid = a.isFree === false ? 1 : 0;
+        const bPaid = b.isFree === false ? 1 : 0;
+        if (aPaid !== bPaid) return aPaid - bPaid;
+        if (a.recurring !== b.recurring) return a.recurring ? -1 : 1;
+        return a.days[0] - b.days[0];
+      });
+
+      ordered.forEach(ev => {
+        const row = document.createElement('div');
+        row.className = `rounded-lg p-3.5 border border-[var(--border)] ${CAT_META[ev.category].badge} flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
+
+        const left = document.createElement('div');
+        left.className = 'space-y-1 min-w-0';
+
+        const topLine = document.createElement('div');
+        topLine.className = 'flex flex-wrap items-center gap-2';
+        const areaBadge = ev.area === 'nyc' ? 'NYC' : 'Times Sq';
+        topLine.innerHTML = `
+          <span class="text-xs font-semibold text-[var(--primary)]">${ev.dateLabel}</span>
+          <span class="text-xs text-[var(--muted-foreground)]">· ${ev.time}</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">${areaBadge}</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">${ev.isFree === false ? 'Ticketed' : 'Free'}</span>
+        `;
+        left.appendChild(topLine);
+
+        const title = document.createElement('h3');
+        title.className = 'text-sm font-semibold text-[var(--foreground)]';
+        title.textContent = ev.title;
+        left.appendChild(title);
+
+        const loc = document.createElement('div');
+        loc.className = 'text-xs text-[var(--muted-foreground)]';
+        loc.textContent = `${ev.location} — ${ev.description}`;
+        left.appendChild(loc);
+
+        row.appendChild(left);
+
+        const right = document.createElement('div');
+        right.className = 'flex items-center gap-2 shrink-0';
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--secondary)] transition-colors cursor-pointer';
+        addBtn.textContent = '+ Add .ics';
+        addBtn.addEventListener('click', () => {
+          downloadICS(`${ev.id}.ics`, [buildICSForEvent(ev, ev.recurring ? TODAY_DAY : ev.days[0])]);
+        });
+        right.appendChild(addBtn);
+
+        row.appendChild(right);
+        list.appendChild(row);
+      });
+    }
+
+    function renderAll() {
+      renderControls();
+      renderGrid();
+      renderDayDetail();
+      renderAgenda();
+    }
+
+    // Event bindings
+    document.getElementById('btnViewCal').addEventListener('click', () => {
+      state.view = 'calendar';
+      renderControls();
+    });
+    document.getElementById('btnViewAgenda').addEventListener('click', () => {
+      state.view = 'agenda';
+      renderControls();
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.cat;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.area-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.area = btn.dataset.area;
+        renderAll();
+      });
+    });
+
+    document.getElementById('toggleRecurring').addEventListener('change', (e) => {
+      state.showRecurring = e.target.checked;
+      renderAll();
+    });
+
+    document.getElementById('toggleFreeOnly').addEventListener('change', (e) => {
+      state.freeOnly = e.target.checked;
+      renderAll();
+    });
+
+    document.getElementById('btnToday').addEventListener('click', () => {
+      state.selectedDay = TODAY_DAY;
+      state.view = 'calendar';
+      renderAll();
+    });
+
+    document.getElementById('btnExportAll').addEventListener('click', () => {
+      const vevents = [];
+      EVENTS.forEach(ev => {
+        if (ev.recurring) {
+          vevents.push(buildICSForEvent(ev, TODAY_DAY));
+        } else {
+          ev.days.forEach(d => vevents.push(buildICSForEvent(ev, d)));
+        }
+      });
+      downloadICS('times-square-free-events-dec-2026.ics', vevents);
+    });
+
+    document.getElementById('btnToday').textContent = `Jump to Dec ${TODAY_DAY} (Today)`;
+    renderAll();
+  </script>
+</body>
+</html>
