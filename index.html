@@ -190,7 +190,7 @@
           <span>Show daily recurring</span>
         </label>
         <button id="btnToday" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
-          Jump to Dec 22 (Today)
+          Jump to Dec 23 (Today)
         </button>
       </div>
     </section>
@@ -271,7 +271,8 @@
   </div>
 
   <script>
-    const TODAY_DAY = 22; // Dec 22, 2026
+    const _now = new Date();
+    const TODAY_DAY = (_now.getFullYear() === 2026 && _now.getMonth() === 11) ? _now.getDate() : 23;
     const YEAR = 2026;
     const MONTH = 11; // 0-indexed: 11 = December
 
@@ -2657,7 +2658,7 @@
 
     const SPECIAL_DAYS = [
       { day: 21, label: 'Dec 21 · Solstice + Nets/Duke' },
-      { day: 22, label: 'Dec 22 · Today + NYR/NJD + Jonas' },
+      { day: 22, label: 'Dec 22 · NYR/NJD + Jonas' },
       { day: 23, label: 'Dec 23 · Knicks + Nets + Elf Shelf' },
       { day: 24, label: 'Dec 24 · Markets + Xmas Eve' },
       { day: 25, label: 'Dec 25 · Knicks + American Dream' },
@@ -3268,6 +3269,7 @@
       downloadICS('nyc-tsq-arenas-dec-2026.ics', vevents);
     });
 
+    document.getElementById('btnToday').textContent = `Jump to Dec ${TODAY_DAY} (Today)`;
     renderAll();
   </script>
 </body>
