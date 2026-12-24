@@ -196,9 +196,9 @@
     </section>
 
     <!-- Main Content -->
-    <div id="calendarView" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <div id="calendarView" class="space-y-4">
       <!-- Month Grid -->
-      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
         <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
           <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">December 2026</h2>
           <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--muted-foreground)]">
@@ -228,8 +228,8 @@
         <div id="daysGrid" class="grid grid-cols-7 divide-x divide-y divide-[var(--border)]"></div>
       </div>
 
-      <!-- Selected Day Detail Panel -->
-      <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+      <!-- Selected Day Detail Panel (Always below calendar) -->
+      <section aria-label="Selected day events" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
         <div class="flex items-start justify-between gap-2 pb-2 border-b border-[var(--border)]">
           <div>
             <div id="selectedDateLabel" class="text-sm sm:text-base font-semibold text-[var(--foreground)]"></div>
@@ -240,14 +240,14 @@
           </span>
         </div>
 
-        <div id="dayEventsList" class="space-y-3"></div>
+        <div id="dayEventsList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
 
         <!-- Quick Key Dates Jump -->
         <div class="pt-3 border-t border-[var(--border)]">
           <div class="text-xs font-medium text-[var(--muted-foreground)] mb-2">Featured Special Dates</div>
           <div id="quickDates" class="flex flex-wrap gap-1.5 text-xs"></div>
         </div>
-      </aside>
+      </section>
     </div>
 
     <!-- Agenda View -->
@@ -3033,7 +3033,10 @@
 
     function createEventCard(ev, specificDay) {
       const card = document.createElement('div');
-      card.className = `rounded-lg p-3 border border-[var(--border)] ${CAT_META[ev.category].badge} space-y-2`;
+      card.className = `rounded-lg p-3 border border-[var(--border)] ${CAT_META[ev.category].badge} flex flex-col justify-between gap-2`;
+
+      const bodyWrap = document.createElement('div');
+      bodyWrap.className = 'space-y-2';
 
       const header = document.createElement('div');
       header.className = 'flex items-start justify-between gap-2';
@@ -3047,7 +3050,7 @@
       badge.className = 'shrink-0 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]';
       badge.textContent = ev.recurring ? 'Daily' : 'Special';
       header.appendChild(badge);
-      card.appendChild(header);
+      bodyWrap.appendChild(header);
 
       const meta = document.createElement('div');
       meta.className = 'text-xs text-[var(--muted-foreground)] space-y-1';
@@ -3055,12 +3058,14 @@
         <div><strong class="text-[var(--foreground)] font-medium">When:</strong> ${ev.time}</div>
         <div><strong class="text-[var(--foreground)] font-medium">Where:</strong> ${ev.location}</div>
       `;
-      card.appendChild(meta);
+      bodyWrap.appendChild(meta);
 
       const desc = document.createElement('p');
       desc.className = 'text-xs text-[var(--foreground)] leading-relaxed';
       desc.textContent = ev.description;
-      card.appendChild(desc);
+      bodyWrap.appendChild(desc);
+
+      card.appendChild(bodyWrap);
 
       const actions = document.createElement('div');
       actions.className = 'flex flex-wrap items-center justify-between gap-2 pt-1';
@@ -3102,14 +3107,14 @@
 
       if (day === 25) {
         const note = document.createElement('div');
-        note.className = 'text-xs p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]';
+        note.className = 'col-span-full text-xs p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]';
         note.textContent = 'Note: The in-person Wishing Wall is closed on Christmas Day (Dec 25). Midnight Moment still runs 11:57 PM – 12:00 AM.';
         list.appendChild(note);
       }
 
       if (sorted.length === 0) {
         const empty = document.createElement('div');
-        empty.className = 'text-xs p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] text-center';
+        empty.className = 'col-span-full text-xs p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] text-center';
         empty.textContent = state.showRecurring
           ? 'No events match your current category filter on this date.'
           : 'No one-off special events on this date. Enable "Show daily recurring" to view the Wishing Wall and Midnight Moment.';
